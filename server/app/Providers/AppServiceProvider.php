@@ -14,6 +14,7 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 
@@ -50,6 +51,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        Validator::extend('not_contains_email', function ($attribute, $value, $parameters, $validator) {
+            $field = $parameters[0] ?? 'email';
+            $email = $validator->getData()[$field] ?? request()->user()?->email ?? '';
+            return $email === '' || stripos((string) $value, (string) $email) === false;
+        });
+        ResetPassword::createUrlUsing(fn ($user, string $token) =>
+            rtrim(config('app.url'), '/') . '/reset-password?token=' . urlencode($token) . '&email=' . urlencode($user->getEmailForPasswordReset())
+        );
         app(Models::class);
         app(Routes::class);
         app(Messages::class);

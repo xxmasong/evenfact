@@ -11,9 +11,9 @@ interface HeaderUserMenuProps {
   /** Closes the menu after an item is chosen. */
   onDismiss: () => void;
   onLogout: () => void;
-  onLogin: () => void;
   /** Not signed in to a Novum account (the site itself is already open). */
   guest: boolean;
+  demo: boolean;
   visible: boolean;
 }
 
@@ -21,8 +21,8 @@ const HeaderUserMenu: React.FC<HeaderUserMenuProps> = ({
   onClose,
   onDismiss,
   onLogout,
-  onLogin,
   guest,
+  demo,
   visible,
 }) => {
   if (!visible) return null;
@@ -39,17 +39,8 @@ const HeaderUserMenu: React.FC<HeaderUserMenuProps> = ({
               <WrapperLink to="/saved" role="menuitem" onClick={onDismiss}>
                 <HeaderUserMenuItemBlock>Saved and following</HeaderUserMenuItemBlock>
               </WrapperLink>
-              <HeaderUserMenuItemBlock
-                as="button"
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  onDismiss();
-                  onLogin();
-                }}
-              >
-                Sign in to sync across devices
-              </HeaderUserMenuItemBlock>
+              <WrapperLink to="/login" role="menuitem" onClick={onDismiss}><HeaderUserMenuItemBlock>Sign in</HeaderUserMenuItemBlock></WrapperLink>
+              <WrapperLink to="/signup" role="menuitem" onClick={onDismiss}><HeaderUserMenuItemBlock>Create account</HeaderUserMenuItemBlock></WrapperLink>
             </>
           ) : (
             <>
@@ -57,8 +48,10 @@ const HeaderUserMenu: React.FC<HeaderUserMenuProps> = ({
                 <HeaderUserMenuItemBlock>Saved and following</HeaderUserMenuItemBlock>
               </WrapperLink>
               <WrapperLink to="/account" role="menuitem" onClick={onDismiss}>
-                <HeaderUserMenuItemBlock>Settings</HeaderUserMenuItemBlock>
+                <HeaderUserMenuItemBlock>Your account</HeaderUserMenuItemBlock>
               </WrapperLink>
+              {demo && <p className="menu-note">Demo account · resets at midnight PHT</p>}
+              {demo && <WrapperLink to="/signup" role="menuitem" onClick={onDismiss}><HeaderUserMenuItemBlock>Create your own account</HeaderUserMenuItemBlock></WrapperLink>}
               <HeaderUserMenuItemBlock
                 as="button"
                 type="button"

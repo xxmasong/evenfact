@@ -2,6 +2,7 @@ export type AuthUser = {
   id: number;
   name: string | null;
   email: string;
+  demo: boolean;
   country: {
     code: string;
     name: string

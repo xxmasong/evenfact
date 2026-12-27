@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, useLocation } from 'react-router-dom';
 import { CssBaseline } from "@mui/material";
 
 import SW from '@/components/templates/load/SW';
@@ -20,11 +20,22 @@ function Layout() {
       <Notifier />
       <SW />
       <BrowserRouter>
-        <Background />
-        <Header />
-        <Page />
-        <Footer /> 
+        <LayoutContent />
       </BrowserRouter>
+    </Fragment>
+  );
+}
+
+function LayoutContent() {
+  const { pathname } = useLocation();
+  const authPage = ['/login', '/signup', '/forgot-password', '/reset-password'].includes(pathname);
+  if (authPage) return <Page />;
+  return (
+    <Fragment>
+      <Background />
+      <Header />
+      <Page />
+      <Footer />
     </Fragment>
   );
 }

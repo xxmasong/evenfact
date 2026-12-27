@@ -12,6 +12,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
+        $schedule->command('novum:demo-reset --window')->dailyAt('00:00')->timezone('Asia/Manila');
         $schedule->command('novum:ingest')
             ->everyFifteenMinutes()
             ->withoutOverlapping(30)

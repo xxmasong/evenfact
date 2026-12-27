@@ -87,7 +87,7 @@ class AccountRouteProps extends RouteProps
                 User::NAME => ['string', 'sometimes', 'required'],
                 User::EMAIL => ['string', 'email', 'sometimes', 'required'],
                 User::PASSWORD_OLD => ['string', 'required_with:password'],
-                User::PASSWORD => ['string', 'required_with:password_old', 'min:8', 'max:16', 'confirmed', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/'],
+                User::PASSWORD => ['string', 'required_with:password_old', 'min:10', 'max:72', 'confirmed', 'regex:/^(?=.*[A-Za-z])(?=.*\d).+$/', 'not_contains_email:email'],
                 User::PASSWORD_CONFIRMATION => ['string', 'required_with:password'],
             ],
             parent::RESPONSE => [

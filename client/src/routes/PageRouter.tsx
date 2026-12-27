@@ -75,9 +75,11 @@ const NotFound = configuredAsyncComponentLoader(
   () => import('@/components/pages/NotFound'), 
   { fallback: <PageTemplate />} 
 );
+const AuthPage = configuredAsyncComponentLoader(() => import('@/features/auth/AuthRoute'));
+const DemoPage = configuredAsyncComponentLoader(() => import('@/components/pages/DemoPage'), { fallback: <PageTemplate /> });
 
 function PageRouter() {
-  const { user } = useAuth();
+  const { user, validating } = useAuth();
   const {categories} = useOptions();
   const categoryRoutes = categories?.map(({name}) => name).join("|");
 
@@ -101,12 +103,13 @@ function PageRouter() {
       <Route path={`/search/*`} render={() => <Redirect to="/search" />}/>
       <Route path="/saved" component={SavedPage} exact />
       <Route path="/status" component={StatusPage} exact />
-      {user &&
-        <>          
-          <Route path="/account" component={SettingPage} />
-          <Route path={`/account/*`} render={() => <Redirect to="/account" />}/>
-        </>
-      }
+      <Route path="/login" component={AuthPage} exact />
+      <Route path="/signup" component={AuthPage} exact />
+      <Route path="/forgot-password" component={AuthPage} exact />
+      <Route path="/reset-password" component={AuthPage} exact />
+      <Route path="/demo" component={DemoPage} exact />
+      <Route path="/account" exact render={() => validating ? <PageTemplate /> : user ? <SettingPage /> : <Redirect to="/login" />} />
+      <Route path={`/account/*`} render={() => <Redirect to="/account" />}/>
       <Route path={`/*`} render={() => <Redirect to="/" />}/>
       <Route component={NotFound} path="*" />
     </Switch>

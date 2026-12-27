@@ -9,6 +9,8 @@ import { get } from '@/services/ApiService';
 import { ease, fonts, themedPalette } from '@/styles/themes';
 import media from '@/styles/media';
 import type { ForecastDetail } from '@/types/forecast';
+import useAuth from '@/hooks/useAuth';
+import { callForecast, undoCall, VoteChoice, votes } from '@/services/VoteService';
 
 function useForecast(id: string) {
   const [data, setData] = useState<ForecastDetail | null>(null);
@@ -39,6 +41,22 @@ function useForecast(id: string) {
 function ForecastPage({ match }: RouteComponentProps<{ id: string }>) {
   const { data, failed, loading } = useForecast(match.params.id);
   const forecast = data?.forecast;
+  const { user } = useAuth();
+  const [choice, setChoice] = useState<VoteChoice | null>(null);
+  const [callError, setCallError] = useState('');
+  useEffect(() => {
+    if (!user) return;
+    votes().then((result) => setChoice(result?.data.find((vote) => vote.forecast_id === Number(match.params.id))?.choice || null));
+  }, [user, match.params.id]);
+
+  const choose = async (next: VoteChoice) => {
+    if (!forecast) return;
+    setCallError('');
+    try {
+      if (choice === next) { await undoCall(forecast.id); setChoice(null); }
+      else { await callForecast(forecast.id, next); setChoice(next); }
+    } catch (e: any) { setCallError(e.response?.data?.message || 'Your call could not be saved.'); }
+  };
 
   return (
     <PageTemplate>
@@ -54,6 +72,15 @@ function ForecastPage({ match }: RouteComponentProps<{ id: string }>) {
         {forecast && (
           <>
             <ForecastCard forecast={forecast} />
+
+            <CallBlock aria-labelledby="your-call">
+              <h2 id="your-call">Your call</h2>
+              {!user ? <Link to="/login">Sign in to make your call</Link> : forecast.status === 'open' && new Date(forecast.deadline_at) > new Date() ? (
+                <><p>Will this happen? Tap your choice again to undo it.</p><div><CallButton type="button" aria-pressed={choice === 'yes'} onClick={() => choose('yes')}>Yes</CallButton><CallButton type="button" aria-pressed={choice === 'no'} onClick={() => choose('no')}>No</CallButton></div></>
+              ) : choice ? <p>You called <b>{choice === 'yes' ? 'Yes' : 'No'}</b>{['yes', 'no'].includes(forecast.status) && <> — {choice === forecast.status ? 'you were right.' : 'this one went the other way.'}</>}</p>
+                : <p>You did not make a call before this forecast closed.</p>}
+              {callError && <p role="alert">{callError}</p>}
+            </CallBlock>
 
             <Section aria-labelledby="settlement-rule">
               <h2 id="settlement-rule">How it is checked</h2>
@@ -134,6 +161,16 @@ const Section = styled.section`
     font-size: clamp(1.5rem, 3vw, 2rem);
     font-weight: 600;
   }
+`;
+const CallBlock = styled(Section)`
+  padding: 18px; border-radius: 14px; background: ${themedPalette.soft};
+  a { color: ${themedPalette.cite}; font-weight: 700; text-decoration: none; }
+  > div { display: flex; gap: 10px; }
+`;
+const CallButton = styled.button`
+  min-width: 88px; min-height: 44px; padding: 8px 18px; border: 1px solid ${themedPalette.ink};
+  border-radius: 999px; background: ${themedPalette.paper}; color: ${themedPalette.ink}; font: inherit; font-weight: 700; cursor: pointer;
+  &[aria-pressed="true"] { background: ${themedPalette.ink}; color: ${themedPalette.paper}; }
 `;
 
 const Rule = styled.p`

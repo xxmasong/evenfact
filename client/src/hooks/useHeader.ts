@@ -1,16 +1,18 @@
 import { useCallback } from 'react';
+import { useHistory } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
-import { setLayer, showAuthModal } from '@/store/core';
+import { setLayer } from '@/store/core';
 import { logout } from '@/services/AuthService';
 import useAuth from './useAuth';
 
 export default function useHeader() {
   const dispatch = useDispatch();  
+  const history = useHistory();
   const { setUnauthorized } = useAuth();
 
   const onLogin = useCallback(() => {
-    dispatch(showAuthModal('LOGIN'));
-  }, [dispatch]);
+    history.push('/login');
+  }, [history]);
 
   const onLogout = useCallback(async () => {
     dispatch(setLayer(true));
@@ -19,7 +21,7 @@ export default function useHeader() {
   }, [setUnauthorized]);
 
   return { 
-    onLogin, 
+    onLogin,
     onLogout
   };
 }

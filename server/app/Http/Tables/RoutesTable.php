@@ -13,13 +13,19 @@ use App\Http\Props\Routes\ForecastRouteProps;
 use App\Http\Props\Routes\NewsRouteProps;
 use App\Http\Props\Routes\ReaderRouteProps;
 use App\Http\Props\Routes\SeriesRouteProps;
+use App\Http\Props\Routes\VoteRouteProps;
+use App\Http\Props\Routes\DemoStatusRouteProps;
 
 class RoutesTable extends RouteProps
 {
     public const ROUTE_TABLE = [
         self::ROUTE_API => [
+            AuthenticationRouteProps::CONFIG,
             AuthenticationRouteProps::REGISTER,
             AuthenticationRouteProps::LOGIN,
+            AuthenticationRouteProps::DEMO,
+            AuthenticationRouteProps::FORGOT,
+            AuthenticationRouteProps::RESET,
             AuthenticationRouteProps::LOGOUT,
             AccountRouteProps::CURRENT_USER,
             AccountRouteProps::CURRENT_COUNTRY,
@@ -60,6 +66,10 @@ class RoutesTable extends RouteProps
             ReaderRouteProps::UNSAVE,
             ReaderRouteProps::SYNC,
             ReaderRouteProps::STATUS,
+            VoteRouteProps::INDEX,
+            VoteRouteProps::STORE,
+            VoteRouteProps::DESTROY,
+            DemoStatusRouteProps::STATUS,
         ],
         self::ROUTE_WEB => [
             CommonRouteProps::VIEW_TELESCOPE,

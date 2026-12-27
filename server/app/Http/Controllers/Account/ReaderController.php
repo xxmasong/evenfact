@@ -50,7 +50,8 @@ class ReaderController extends Controller
         if ($existing) {
             return $this->json(['data' => $existing->toFollow()]);
         }
-        if (UserFollow::where('user_id', $userId)->count() >= self::MAX_FOLLOWS) {
+        $limit = $request->user()->is_demo ? 30 : self::MAX_FOLLOWS;
+        if (UserFollow::where('user_id', $userId)->count() >= $limit) {
             return $this->json(['message' => 'You follow the most topics allowed. Unfollow one first.'], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
         $follow = UserFollow::create(['user_id' => $userId, 'kind' => $valid['kind'], 'value' => $value]);
@@ -88,10 +89,11 @@ class ReaderController extends Controller
         if ($existing) {
             return $this->json(['data' => $existing->toSaved()]);
         }
-        if (UserSavedStory::where('user_id', $userId)->count() >= self::MAX_SAVED) {
+        $limit = $request->user()->is_demo ? 50 : self::MAX_SAVED;
+        if (UserSavedStory::where('user_id', $userId)->count() >= $limit) {
             return $this->json(['message' => 'Your saved list is full. Remove a story first.'], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
-        $snapshot = $this->snapshot($valid['id'], $valid['story'] ?? null);
+        $snapshot = $this->snapshot($valid['id'], $request->user()->is_demo ? null : ($valid['story'] ?? null));
         if ($snapshot === null) {
             return $this->json(['message' => 'Story not found.'], Response::HTTP_NOT_FOUND);
         }
@@ -125,6 +127,10 @@ class ReaderController extends Controller
             'saved.*.story' => ['sometimes', 'nullable', 'array'],
         ]);
         $userId = $request->user()->id;
+
+        if ($request->user()->is_demo) {
+            return $this->json(['follows' => $this->followList($userId), 'saved' => $this->savedList($userId)]);
+        }
 
         DB::transaction(function () use ($valid, $userId) {
             $follows = UserFollow::where('user_id', $userId)->get()

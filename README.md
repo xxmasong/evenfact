@@ -2,7 +2,7 @@
 
 Novum is a news reader that groups the same story from 20 outlets, shows with citations what they agree and disagree on, and turns the news into checkable forecasts that are scored in public.
 
-**Live demo:** https://novum.xenitsystems.com (one click, no sign-up) | **How the AI is checked:** https://novum.xenitsystems.com/quality
+**Live demo:** https://novum.xenitsystems.com/demo (resets nightly at midnight PHT) | **Read without an account:** https://novum.xenitsystems.com/browse | **Quality:** https://novum.xenitsystems.com/quality
 
 ![Novum story page](docs/screenshot.png)
 
@@ -20,6 +20,9 @@ One event can produce many articles with different headlines, details, and empha
 - Lets readers ask the news. Answers use only recent articles, cite every sentence, and say “not covered” when the articles cannot answer.
 - Lets readers follow topics.
 - Saves stories for offline reading.
+- Supports personal accounts that sync follows, saved stories and forecast calls across devices.
+- Lets signed-in readers make yes/no forecast calls and see their own settled record.
+- Includes a shared demo account that resets nightly at midnight Philippine time.
 - Explains why each story appears in a personal feed.
 - Publishes a status page for feeds and ingestion.
 - Publishes a quality page with eval results and limits.

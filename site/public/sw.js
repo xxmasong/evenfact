@@ -2,13 +2,13 @@
 // and story lists go to the network first and fall back to the last copy, so
 // the app opens offline and saved stories (kept by the app in IndexedDB) can
 // be read; hashed build files are served from cache.
-const CACHE = 'novum-site-v4';
-const APP = 'novum-app-v1';
+const CACHE = 'novum-site-v5';
+const APP = 'novum-app-v2';
 const IMAGES = 'novum-saved-images'; // filled by the app when a story is saved
 const KEEP = [CACHE, APP, IMAGES];
-const SHELL = ['/', '/offline.html', '/site/landing.css?v=3', '/site/theme.js', '/site/landing.js', '/site/icon.svg'];
+const SHELL = ['/offline.html', '/site/theme.js', '/site/icon.svg'];
 const APP_SHELL = '/__app-shell';
-const NOT_APP = ['/login', '/demo', '/logout', '/healthz', '/offline.html'];
+const NOT_APP = ['/logout', '/browse', '/healthz', '/offline.html'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(
@@ -21,7 +21,7 @@ const put = (name, key, res) => caches.open(name).then((c) => c.put(key, res));
 const keepAppPage = (res) => {
   if (!res.ok || res.redirected || !/text\/html/.test(res.headers.get('content-type') || '')) return;
   res.clone().text().then((html) => {
-    if (html.includes('/site/account.js')) put(APP, APP_SHELL, new Response(html, { headers: { 'content-type': 'text/html' } }));
+    if (html.includes('name="novum-app"')) put(APP, APP_SHELL, new Response(html, { headers: { 'content-type': 'text/html' } }));
   }).catch(() => undefined);
 };
 

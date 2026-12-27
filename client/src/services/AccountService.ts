@@ -1,5 +1,5 @@
 import { toast } from "react-toastify";
-import { get, patch, post } from "./ApiService";
+import { clearBearerToken, get, patch } from "./ApiService";
 
 const mainRoute = "/api/account";
 
@@ -27,8 +27,11 @@ export const current = async () => {
       country: countryRes.country ?? null,
       categories: categoriesRes.category ?? null,
     };
-  } catch (e: any) {  
-    // Do Nothing
+  } catch (e: any) {
+    if (e.response?.status === 401) {
+      clearBearerToken();
+      localStorage.removeItem('novum_demo');
+    }
   }
 
   return null;

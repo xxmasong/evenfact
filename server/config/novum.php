@@ -2,6 +2,8 @@
 
 return [
 
+    'mail_enabled' => filter_var(env('MAIL_ENABLED', false), FILTER_VALIDATE_BOOL),
+
     /*
     |--------------------------------------------------------------------------
     | Feed Ingestion

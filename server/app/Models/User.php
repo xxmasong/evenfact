@@ -19,6 +19,7 @@ class User extends AuthModelProps
 
     public const EMAIL = 'email';
     public const PASSWORD = 'password';
+    public const IS_DEMO = 'is_demo';
 
     public const PASSWORD_OLD = 'password_old';
     public const PASSWORD_CONFIRMATION = 'password_confirmation';
@@ -109,7 +110,7 @@ class User extends AuthModelProps
      *
      * @var array
      */
-    protected $guarded = [];
+    protected $guarded = [self::IS_DEMO];
 
     /**
      * The model's default values for attributes.
@@ -134,7 +135,7 @@ class User extends AuthModelProps
      *
      * @var array
      */
-    protected $casts = [];
+    protected $casts = [self::IS_DEMO => 'boolean'];
 
     /*
     |--------------------------------------------------------------------------
@@ -171,8 +172,11 @@ class User extends AuthModelProps
     public static function authUser()
     {
         $user = collect(auth()->user())->only([
-            User::NAME, User::EMAIL
+            User::NAME, User::EMAIL, User::IS_DEMO
         ])->toArray();
+
+        $user['demo'] = (bool) ($user[User::IS_DEMO] ?? false);
+        unset($user[User::IS_DEMO]);
 
         return collect($user);
     }

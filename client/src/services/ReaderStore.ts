@@ -4,7 +4,7 @@
 
 import type { Follow, SavedStory } from '@/lib/reader';
 
-const DB = 'novum-reader';
+const databaseName = () => localStorage.getItem('novum_demo') === '1' ? 'novum-reader-demo' : 'novum-reader';
 const VERSION = 1;
 const FOLLOWS = 'follows';
 const SAVED = 'saved';
@@ -19,13 +19,19 @@ const memory: Record<Store, Map<string, any>> = {
 };
 
 let opening: Promise<IDBDatabase | null> | null = null;
+let openedName = '';
 
 function open(): Promise<IDBDatabase | null> {
+  const name = databaseName();
+  if (openedName !== name) {
+    opening = null;
+    openedName = name;
+  }
   if (opening) return opening;
   opening = new Promise((resolve) => {
     try {
       if (typeof indexedDB === 'undefined') return resolve(null);
-      const req = indexedDB.open(DB, VERSION);
+      const req = indexedDB.open(name, VERSION);
       req.onupgradeneeded = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains(FOLLOWS)) db.createObjectStore(FOLLOWS);

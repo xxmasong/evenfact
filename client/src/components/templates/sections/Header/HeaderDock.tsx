@@ -17,7 +17,7 @@ import HeaderUserMenu from './HeaderUserMenu';
 
 function HeaderDock() {
   const { user, isAuthorized, validating } = useAuth();
-  const { onLogin, onLogout } = useHeader();
+  const { onLogout } = useHeader();
   const [isAccount, setHasAccount] = useState("");
   const [userMenu, toggleUserMenu] = useToggle(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -61,9 +61,9 @@ function HeaderDock() {
             />
             <HeaderUserMenu
               guest={isAccount === "none"}
+              demo={!!user?.demo}
               onClose={onOutsideClick}
               onDismiss={closeUserMenu}
-              onLogin={onLogin}
               onLogout={onLogout}
               visible={userMenu}
             />

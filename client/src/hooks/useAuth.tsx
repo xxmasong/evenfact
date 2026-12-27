@@ -1,10 +1,8 @@
 import { useContext } from "react";
-import { useHistory } from "react-router-dom";
 import { AuthContext } from "@/providers/AuthContextProvider";
 import { AuthUser } from "@/types/user";
 
 export default function useAuth() {
-  const history = useHistory();
   const [auth, setAuth] = useContext(AuthContext);
 
   const setAuthUser = (user: AuthUser) => {
@@ -20,8 +18,7 @@ export default function useAuth() {
       isAuthorized: true, 
       validating: true,
     });
-    history.push("/");
-    history.go(0);
+    window.location.assign('/');
   };
 
   const setUnauthorized = () => {
@@ -31,8 +28,7 @@ export default function useAuth() {
       isAuthorized: false, 
       validating: true,
     });
-    history.push("/");
-    history.go(0);
+    window.location.assign('/logout');
   };
 
   return {

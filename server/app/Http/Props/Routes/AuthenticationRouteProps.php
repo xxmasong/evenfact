@@ -33,10 +33,12 @@ class AuthenticationRouteProps extends RouteProps
         parent::ROUTE => self::AUTH_PROPS[parent::ROUTE] . AuthenticationController::REGISTER,
         parent::METHOD => parent::POST,
         parent::ACTION => AuthenticationController::REGISTER,
+        parent::MIDDLEWARE => ['guest', 'throttle:signup'],
         parent::ATTRIBUTES => [
             parent::REQUEST => [
-                User::EMAIL => ['string', 'required', 'email', 'unique:users'],
-                User::PASSWORD => ['string', 'required', 'min:8', 'max:16', 'confirmed', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/'],
+                User::NAME => ['required', 'string', 'max:60'],
+                User::EMAIL => ['string', 'required', 'email:rfc', 'max:190', 'unique:users,email'],
+                User::PASSWORD => ['string', 'required', 'min:10', 'max:72', 'confirmed', 'regex:/^(?=.*[A-Za-z])(?=.*\d).+$/', 'not_contains_email:email'],
                 User::PASSWORD_CONFIRMATION => ['string', 'required'],
             ],
             parent::RESPONSE => [
@@ -48,9 +50,37 @@ class AuthenticationRouteProps extends RouteProps
         parent::MESSAGES => [
             ...self::AUTH_PROPS[parent::MESSAGES],
             parent::REQUEST => [
-                User::PASSWORD . '.regex' => 'Password must have at least an uppercase, lowercase, symbol, and number.',
+                User::PASSWORD . '.regex' => 'Password must contain a letter and a number.',
+                User::PASSWORD . '.not_contains_email' => 'Password must not contain your email address.',
             ],
         ],
+    ];
+
+    public const CONFIG = [
+        ...self::AUTH_PROPS,
+        parent::NAME => self::AUTH_PROPS[parent::NAME] . AuthenticationController::CONFIG,
+        parent::ROUTE => self::AUTH_PROPS[parent::ROUTE] . AuthenticationController::CONFIG,
+        parent::METHOD => parent::GET,
+        parent::ACTION => AuthenticationController::CONFIG,
+        parent::MIDDLEWARE => [],
+    ];
+
+    public const FORGOT = [
+        ...self::AUTH_PROPS,
+        parent::NAME => self::AUTH_PROPS[parent::NAME] . AuthenticationController::FORGOT,
+        parent::ROUTE => self::AUTH_PROPS[parent::ROUTE] . AuthenticationController::FORGOT,
+        parent::METHOD => parent::POST,
+        parent::ACTION => AuthenticationController::FORGOT,
+        parent::MIDDLEWARE => ['guest', 'throttle:password-reset'],
+    ];
+
+    public const RESET = [
+        ...self::AUTH_PROPS,
+        parent::NAME => self::AUTH_PROPS[parent::NAME] . AuthenticationController::RESET,
+        parent::ROUTE => self::AUTH_PROPS[parent::ROUTE] . AuthenticationController::RESET,
+        parent::METHOD => parent::POST,
+        parent::ACTION => AuthenticationController::RESET,
+        parent::MIDDLEWARE => ['guest', 'throttle:password-reset'],
     ];
 
     public const LOGIN = [
@@ -59,9 +89,10 @@ class AuthenticationRouteProps extends RouteProps
         parent::ROUTE => self::AUTH_PROPS[parent::ROUTE] . AuthenticationController::LOGIN,
         parent::METHOD => parent::POST,
         parent::ACTION => AuthenticationController::LOGIN,
+        parent::MIDDLEWARE => ['guest', 'throttle:signin'],
         parent::ATTRIBUTES => [
             parent::REQUEST => [
-                User::EMAIL => ['string', 'required', 'email'],
+                User::EMAIL => ['string', 'required', 'email:rfc', 'max:190'],
                 User::PASSWORD => ['string', 'required'],
             ],
             parent::RESPONSE => [
@@ -76,7 +107,8 @@ class AuthenticationRouteProps extends RouteProps
     public const LOGOUT = [
         ...self::AUTH_PROPS,
         parent::NAME => self::AUTH_PROPS[parent::NAME] . AuthenticationController::LOGOUT,
-        parent::ROUTE => self::AUTH_PROPS[parent::NAME] . AuthenticationController::LOGOUT,
+        parent::ROUTE => self::AUTH_PROPS[parent::ROUTE] . AuthenticationController::LOGOUT,
+        parent::MIDDLEWARE => [parent::MIDDLEWARE_AUTH],
         parent::METHOD => parent::POST,
         parent::ACTION => AuthenticationController::LOGOUT,
         parent::ATTRIBUTES => [
@@ -85,5 +117,14 @@ class AuthenticationRouteProps extends RouteProps
                 Messages::REASON => ['string', 'required', 'message'],
             ],
         ],
+    ];
+
+    public const DEMO = [
+        ...self::AUTH_PROPS,
+        parent::NAME => self::AUTH_PROPS[parent::NAME] . AuthenticationController::DEMO,
+        parent::ROUTE => self::AUTH_PROPS[parent::ROUTE] . AuthenticationController::DEMO,
+        parent::METHOD => parent::POST,
+        parent::ACTION => AuthenticationController::DEMO,
+        parent::MIDDLEWARE => ['guest', 'throttle:demo'],
     ];
 }

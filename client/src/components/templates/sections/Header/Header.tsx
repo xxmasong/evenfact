@@ -3,7 +3,6 @@ import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 import HeaderDock from './HeaderDock';
 import OpaqueLayer from '@/components/atoms/OpaqueLayer';
-import AuthModalContainer from '@/components/organisms/auth/AuthModalContainer';
 import { RootState } from '@/store';
 import { getScrollTop } from '@/utils/utils';
 import { themedPalette } from '@/styles/themes';
@@ -38,7 +37,6 @@ function Header() {
   return (
     <Fragment>
       <OpaqueLayer visible={layer} />
-      <AuthModalContainer />
       <Sticky
         className={hidden ? 'is-hidden' : ''}
         onFocusCapture={() => setHidden(false)}

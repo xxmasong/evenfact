@@ -1,28 +1,14 @@
 # site
 
-The public front door: landing page, sign-in, and the install (PWA) files.
-Visitors who are not signed in see `public/landing.html`. "Try the live demo"
-(`/demo`) signs them into the demo account server-side, rate-limited per address. Once signed in,
-every request passes through to the app, with a sign-out chip added.
+The public front door serves the Novum landing and status pages, static PWA files, and proxies everything else to the application. Reading is open. The `nv_app=1` cookie only remembers that a visitor chose to enter the app; Novum accounts are handled by the Laravel API.
 
 ```sh
-node site/add-user.mjs demo            # prints a SITE_USERS entry
-SITE_PORT=5101 \
-SITE_UPSTREAM=http://127.0.0.1:4000 \  # or SITE_STATIC_DIR=/path/to/build
-SITE_USERS='demo:<salt>:<hash>' \
-SITE_SECRET="$(openssl rand -hex 32)" \
-node site/server.mjs
+SITE_PORT=5101 SITE_UPSTREAM=http://127.0.0.1:4000 node site/server.mjs
 ```
 
 | Variable | Meaning |
 | --- | --- |
 | `SITE_PORT`, `SITE_HOST` | Where the front door listens (default `0.0.0.0:5100`) |
-| `SITE_UPSTREAM` | The running app to pass signed-in requests to |
-| `SITE_STATIC_DIR` | Or: a folder of static files to serve instead |
-| `SITE_USERS` | Comma-separated `name:salt:hash` entries from `add-user.mjs` |
-| `SITE_SECRET` | Key that signs the session cookie |
-| `SITE_SESSION_HOURS` | How long a sign-in lasts (default 12) |
-| `SITE_DEMO_USER` | Account that `/demo` signs visitors into with one click (default `demo`; must be in `SITE_USERS`) |
-| `SITE_DEMO_HINT` | Optional line shown under the sign-in form (leave unset: never put a password here) |
+| `SITE_UPSTREAM` | The running Novum app |
 
-No dependencies; needs Node 20 or later.
+`/browse` enters the reader, `/logout` returns to the landing page, and `/demo` is handled by the app's shared demo account. The demo resets at midnight Philippine time. No dependencies; Node 20 or later.

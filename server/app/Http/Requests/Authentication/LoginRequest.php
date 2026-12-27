@@ -27,9 +27,14 @@ class LoginRequest extends FormRequest
     public function validated($key = null, $default = null)
     {
         $validData = parent::validated();
-        $user = User::where(User::EMAIL, $validData[User::EMAIL])->first();
+        $user = User::whereRaw('LOWER(email) = ?', [strtolower($validData[User::EMAIL])])->first();
 
         return [$user, $validData];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['email' => strtolower(trim((string) $this->input('email')))]);
     }
 
     /**

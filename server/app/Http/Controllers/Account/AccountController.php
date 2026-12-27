@@ -52,6 +52,10 @@ class AccountController extends Controller
     {
         [$user, $validData] = $request->validated();
 
+        if ($user->is_demo) {
+            return response()->json(['message' => "The demo account can't change its name, email or password."], 403);
+        }
+
         if (collect($validData)->has([
             User::PASSWORD_OLD, User::PASSWORD, User::PASSWORD_CONFIRMATION
         ])) {
