@@ -65,7 +65,7 @@ export default function HeaderPresence() {
   const extra = people.length - SHOWN;
 
   return (
-    <Wrap ref={ref}>
+    <Wrap ref={ref} data-presence={people.length > 1 ? 'many' : 'one'}>
       <Stack
         type="button"
         aria-expanded={open}

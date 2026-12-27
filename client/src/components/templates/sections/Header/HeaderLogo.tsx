@@ -17,7 +17,7 @@ function HeaderLogo() {
           strokeLinejoin="round"
         />
       </svg>
-      Novum
+      <span className="wordmark">Novum</span>
     </HeaderLogoBlock>
   );
 }

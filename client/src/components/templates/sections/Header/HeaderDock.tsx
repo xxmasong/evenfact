@@ -92,6 +92,13 @@ const Block = styled(MainResponsive)`
     padding-bottom: 0;
     gap: 2px;
   }
+  /* Narrow phones: the mark alone leaves room for the avatars. */
+  @media (max-width: 420px) {
+    &:has([data-presence='many']) .wordmark { display: none; }
+  }
+  @media (max-width: 379px) {
+    &:has([data-presence]) .wordmark { display: none; }
+  }
 `;
 
 const Right = styled.div`
