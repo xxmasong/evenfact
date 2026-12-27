@@ -15,6 +15,7 @@ use App\Http\Props\Routes\ReaderRouteProps;
 use App\Http\Props\Routes\SeriesRouteProps;
 use App\Http\Props\Routes\VoteRouteProps;
 use App\Http\Props\Routes\DemoStatusRouteProps;
+use App\Http\Props\Routes\PresenceRouteProps;
 
 class RoutesTable extends RouteProps
 {
@@ -24,6 +25,7 @@ class RoutesTable extends RouteProps
             AuthenticationRouteProps::REGISTER,
             AuthenticationRouteProps::LOGIN,
             AuthenticationRouteProps::DEMO,
+            PresenceRouteProps::BEAT,
             AuthenticationRouteProps::FIREBASE,
             AuthenticationRouteProps::FORGOT,
             AuthenticationRouteProps::RESET,

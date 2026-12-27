@@ -25,7 +25,9 @@ class RouteServiceProvider extends ServiceProvider
     public function boot(): void
     {
         RateLimiter::for('api', function (Request $request) {
-            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+            $user = $request->user();
+            // Everyone on the shared demo account gets their own allowance.
+            return Limit::perMinute(60)->by($user && !$user->is_demo ? $user->id : $request->ip());
         });
 
         $limited = function (int $attempts, int $minutes, string $message) {
@@ -38,6 +40,8 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('demo', $limited(20, 15, 'Too many demo sign-ins. Try again in 15 minutes.'));
         RateLimiter::for('password-reset', $limited(5, 15, 'Too many reset attempts. Try again in 15 minutes.'));
         RateLimiter::for('demo-status', fn (Request $request) => Limit::perMinute(120)->by($request->ip()));
+
+        RateLimiter::for('presence', fn (Request $request) => Limit::perMinute(120)->by($request->ip()));
 
         $this->routes(function () {
             Route::middleware('api')

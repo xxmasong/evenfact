@@ -14,6 +14,7 @@ import HeaderSearchButton from './HeaderSearchButton';
 import HeaderThemeButton from './HeaderThemeButton';
 import HeaderUserIcon from './HeaderUserIcon';
 import HeaderUserMenu from './HeaderUserMenu';
+import HeaderPresence from './HeaderPresence';
 
 function HeaderDock() {
   const { user, isAuthorized, validating } = useAuth();
@@ -49,6 +50,7 @@ function HeaderDock() {
       <HeaderLogo />
       <HeaderTab />
       <Right>
+        {user?.demo && <HeaderPresence />}
         <HeaderToolsMenu />
         <HeaderSearchButton />
         {themeReady && <HeaderThemeButton />}
