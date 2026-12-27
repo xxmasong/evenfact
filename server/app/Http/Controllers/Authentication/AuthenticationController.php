@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\User;
 use App\Models\UserCategory;
 use App\Models\UserCountry;
+use App\Services\Auth\FirebaseToken;
 use App\Services\Demo\DemoAccount;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -40,14 +41,8 @@ class AuthenticationController extends Controller
     public function register(RegisterRequest $request)
     {
         [$user] = $request->validated();
-        DB::transaction(function () use ($user) {
-            // TODO: send email verification once outgoing mail is configured
-            $user->save();
-            foreach (Category::all() as $category) {
-                UserCategory::create(['user_id' => $user->id, 'category_id' => $category->id, 'state' => true]);
-            }
-            UserCountry::create(['user_id' => $user->id, 'country_id' => null]);
-        });
+        // TODO: send email verification once outgoing mail is configured
+        $this->createAccount($user);
 
         return response()->json(['data' => ['access_token' => [$user->createToken('access')->plainTextToken]]]);
     }
@@ -61,6 +56,53 @@ class AuthenticationController extends Controller
                 'message' => 'The email or password is incorrect.',
                 'errors' => ['email' => ['The email or password is incorrect.']],
             ], 422);
+        }
+
+        return response()->json(['data' => ['access_token' => [$user->createToken('access')->plainTextToken]]]);
+    }
+
+    public const FIREBASE = 'firebase';
+    /** Google sign-in: exchange a verified Firebase ID token for our own token. */
+    public function firebase(Request $request, FirebaseToken $tokens)
+    {
+        if ($this->config()->getData()->configured !== true) {
+            return response()->json(['message' => 'Google sign-in is coming soon. Use email for now.'], 503);
+        }
+        $valid = $request->validate(['id_token' => ['required', 'string', 'max:6000']]);
+        $claims = $tokens->verify($valid['id_token'], (string) config('firebase.project_id'));
+        $provider = $claims['firebase']['sign_in_provider'] ?? null;
+        $email = strtolower((string) ($claims['email'] ?? ''));
+        // Google only: a Firebase password account can claim any address.
+        if (!$claims || $provider !== 'google.com') {
+            return response()->json(['message' => 'Your sign-in expired. Please try again.'], 401);
+        }
+        if ($email === '') {
+            return response()->json(['message' => 'That account has no email address. Use email sign-up instead.'], 422);
+        }
+
+        $user = User::where('firebase_uid', $claims['sub'])->first();
+        if (!$user) {
+            $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
+            if ($user) {
+                if ($user->is_demo || ($claims['email_verified'] ?? false) !== true) {
+                    return response()->json(['message' => 'An account with that email already exists. Sign in with your password.'], 409);
+                }
+                // The address was never verified here, so whoever set the old password
+                // may not own it: the provider-verified owner takes the account over.
+                $user->forceFill(['password' => Hash::make(Str::random(60)), 'firebase_uid' => $claims['sub']])->save();
+                $user->tokens()->delete();
+            } else {
+                $user = (new User())->forceFill([
+                    'name' => Str::limit(trim((string) ($claims['name'] ?? '')) ?: Str::before($email, '@'), 60, ''),
+                    'email' => $email,
+                    'password' => Hash::make(Str::random(60)),
+                    'firebase_uid' => $claims['sub'],
+                ]);
+                $this->createAccount($user);
+            }
+        }
+        if ($user->is_demo) {
+            return response()->json(['message' => 'That account cannot be used to sign in.'], 409);
         }
 
         return response()->json(['data' => ['access_token' => [$user->createToken('access')->plainTextToken]]]);
@@ -84,7 +126,7 @@ class AuthenticationController extends Controller
             // TODO: enable broker mail once production outgoing mail is configured.
             return response()->json([
                 'sent' => false,
-                'message' => 'Password reset by email is not set up yet. Create a new account or try the live demo.',
+                'message' => 'Password reset by email is not set up yet. You can create a new account instead.',
             ]);
         }
 
@@ -130,5 +172,16 @@ class AuthenticationController extends Controller
         if ($token && (string) $token->tokenable_id === (string) $request->user()->getKey()) $token->delete();
 
         return response()->json(['data' => ['reason' => ['Signed out.']]]);
+    }
+
+    private function createAccount(User $user): void
+    {
+        DB::transaction(function () use ($user) {
+            $user->save();
+            foreach (Category::all() as $category) {
+                UserCategory::create(['user_id' => $user->id, 'category_id' => $category->id, 'state' => true]);
+            }
+            UserCountry::create(['user_id' => $user->id, 'country_id' => null]);
+        });
     }
 }

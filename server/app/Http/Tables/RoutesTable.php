@@ -24,6 +24,7 @@ class RoutesTable extends RouteProps
             AuthenticationRouteProps::REGISTER,
             AuthenticationRouteProps::LOGIN,
             AuthenticationRouteProps::DEMO,
+            AuthenticationRouteProps::FIREBASE,
             AuthenticationRouteProps::FORGOT,
             AuthenticationRouteProps::RESET,
             AuthenticationRouteProps::LOGOUT,

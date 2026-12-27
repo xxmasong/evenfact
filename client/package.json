@@ -31,6 +31,7 @@
     "@svgr/rollup": "^8.0.1",
     "axios": "^1.4.0",
     "date-fns": "^2.8.1",
+    "firebase": "^12.19.0",
     "immer": "^5.0.1",
     "is-mobile": "^3.1.1",
     "lodash": "^4.17.21",

@@ -1,15 +1,17 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { authenticate, responseErrors } from '../api/authApi';
-import { AuthCard, AuthLayout, DemoButton, FormError, NotConfiguredNotice, OAuthButtons, OrDivider, PasswordField, PasswordStrength, SubmitButton, TextField } from '../components';
+import { AuthCard, AuthLayout, FormError, OAuthButtons, OrDivider, PasswordField, PasswordStrength, SubmitButton, TextField } from '../components';
 import { AUTH_COPY, AUTH_ROUTES, FIELD_REQUIRED, isValidPassword } from '../constants';
-import { useAuthConfig } from '../hooks/useAuthConfig';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useOAuthSignIn } from '../hooks/useOAuthSignIn';
 import type { FieldErrors } from '../types';
+
+const openApp = () => window.location.assign('/');
 
 export default function SignupPage() {
   useDocumentTitle('Create account');
-  const config = useAuthConfig();
+  const oauth = useOAuthSignIn(openApp);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -44,10 +46,10 @@ export default function SignupPage() {
   return (
     <AuthLayout>
       <AuthCard title={AUTH_COPY.signup.title} body={AUTH_COPY.signup.body}>
-        <NotConfiguredNotice configured={config.configured}>
-          <OAuthButtons mode="signup" onGoogle={() => setError('Google sign-in is not available yet.')} />
-          <OrDivider />
-        </NotConfiguredNotice>
+        <OAuthButtons mode="signup" onSelect={oauth.signIn} pending={oauth.pending} />
+        {oauth.note ? <p className="auth-success" role="status">{oauth.note}</p> : null}
+        {oauth.error ? <FormError>{oauth.error}</FormError> : null}
+        <OrDivider />
         <form noValidate onSubmit={submit}>
           <TextField label="Name" autoComplete="name" value={name} error={fields.name} onChange={(event) => setName(event.target.value)} />
           <TextField label="Email" type="email" autoComplete="email" value={email} error={fields.email} onChange={(event) => setEmail(event.target.value)} />
@@ -57,7 +59,6 @@ export default function SignupPage() {
           {error ? <FormError>{error}</FormError> : null}
           <SubmitButton pending={pending}>Create account</SubmitButton>
         </form>
-        <DemoButton onError={setError} />
         <p className="auth-footer">Already have an account? <Link to={AUTH_ROUTES.LOGIN}>Sign in</Link></p>
       </AuthCard>
     </AuthLayout>

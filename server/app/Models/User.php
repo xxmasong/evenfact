@@ -110,7 +110,7 @@ class User extends AuthModelProps
      *
      * @var array
      */
-    protected $guarded = [self::IS_DEMO];
+    protected $guarded = [self::IS_DEMO, 'firebase_uid'];
 
     /**
      * The model's default values for attributes.
@@ -126,6 +126,7 @@ class User extends AuthModelProps
      */
     protected $hidden = [
         self::PASSWORD,
+        'firebase_uid',
         TimeProps::CREATED,
         TimeProps::UPDATED,
     ];

@@ -125,7 +125,7 @@ class AccountFlowTest extends TestCase
         $this->getJson('/api/auth/config')->assertOk()->assertExactJson(['configured' => false]);
         $this->postJson('/api/auth/forgot', ['email' => 'reader@example.com'])->assertOk()->assertExactJson([
             'sent' => false,
-            'message' => 'Password reset by email is not set up yet. Create a new account or try the live demo.',
+            'message' => 'Password reset by email is not set up yet. You can create a new account instead.',
         ]);
     }
 

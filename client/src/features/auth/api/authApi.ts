@@ -21,6 +21,12 @@ export const authenticate = async (
   localStorage.removeItem('novum_demo');
 };
 
+export const exchangeFirebaseToken = async (idToken: string) => {
+  const response = await post('/api/auth/firebase', { id_token: idToken });
+  setBearerToken(response.data.data.access_token[0]);
+  localStorage.removeItem('novum_demo');
+};
+
 export const openDemo = async () => {
   const response = await post('/api/auth/demo');
   setBearerToken(response.data.data.access_token[0]);

@@ -65,6 +65,15 @@ class AuthenticationRouteProps extends RouteProps
         parent::MIDDLEWARE => [],
     ];
 
+    public const FIREBASE = [
+        ...self::AUTH_PROPS,
+        parent::NAME => self::AUTH_PROPS[parent::NAME] . AuthenticationController::FIREBASE,
+        parent::ROUTE => self::AUTH_PROPS[parent::ROUTE] . AuthenticationController::FIREBASE,
+        parent::METHOD => parent::POST,
+        parent::ACTION => AuthenticationController::FIREBASE,
+        parent::MIDDLEWARE => ['guest', 'throttle:signin'],
+    ];
+
     public const FORGOT = [
         ...self::AUTH_PROPS,
         parent::NAME => self::AUTH_PROPS[parent::NAME] . AuthenticationController::FORGOT,
