@@ -3,3 +3,7 @@
 .auth-oauth{gap:10px}.auth-oauth__mark{width:18px;height:18px}
 .auth-legal { margin: 14px 0 0; font-size: 13px; text-align: center; line-height: 1.6; }
 .auth-page .auth-legal a { display: inline; min-height: 0; color: inherit; font-weight: 600; text-decoration: underline; }
+.auth-page .auth-oauth button { min-height: 48px; gap: 10px; background: #fff; color: #1f1f1f; border: 1px solid #747775; }
+.auth-page .auth-oauth__mark { width: 20px; height: 20px; flex: none; }
+body[data-theme=dark] .auth-page .auth-oauth button { background: #131314; color: #e3e3e3; border-color: #8e918f; }
+@media (prefers-color-scheme: dark) { body:not([data-theme=light]) .auth-page .auth-oauth button { background: #131314; color: #e3e3e3; border-color: #8e918f; } }

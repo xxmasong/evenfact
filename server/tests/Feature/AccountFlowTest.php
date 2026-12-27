@@ -67,6 +67,25 @@ class AccountFlowTest extends TestCase
             ->assertNotFound();
     }
 
+    public function test_a_reader_can_copy_and_delete_the_account(): void
+    {
+        $user = User::create(['name' => 'Reader', 'email' => 'reader@example.com', 'password' => bcrypt('StrongPass1!')]);
+        UserFollow::create(['user_id' => $user->id, 'kind' => 'keyword', 'value' => 'rain']);
+        $token = $user->createToken('one')->plainTextToken;
+
+        $this->withToken($token)->getJson('/api/account/data')->assertOk()
+            ->assertJsonPath('account.email', 'reader@example.com')->assertJsonPath('follows.0.value', 'rain')
+            ->assertJsonMissingPath('account.password');
+        $this->withToken($token)->deleteJson('/api/account')->assertStatus(422);
+        $this->withToken($token)->deleteJson('/api/account', ['confirm' => 'DELETE'])->assertOk();
+        $this->assertDatabaseMissing('users', ['email' => 'reader@example.com']);
+        $this->assertDatabaseCount('user_follows', 0);
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+
+        Sanctum::actingAs(app(DemoAccount::class)->reset());
+        $this->deleteJson('/api/account', ['confirm' => 'DELETE'])->assertForbidden();
+    }
+
     public function test_demo_reset_restores_data(): void
     {
         $demo = app(DemoAccount::class)->reset();

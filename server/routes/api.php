@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Account\AccountDataController;
 use App\Http\Routes;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,3 +16,8 @@ use App\Http\Routes;
 */
 
 Routes::registerAPIRoutes();
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/account/data', [AccountDataController::class, 'download']);
+    Route::delete('/account', [AccountDataController::class, 'destroy']);
+});

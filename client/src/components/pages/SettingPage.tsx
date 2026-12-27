@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import PageTemplate from '@/components/templates/PageTemplate';
+import SettingAccountData from '@/components/organisms/setting/SettingAccountData';
 import SettingRowsContainer from '@/components/organisms/setting/SettingRowsContainer';
 import media from '@/styles/media';
 import { themedPalette } from '@/styles/themes';
@@ -36,6 +37,7 @@ function SettingPage() {
           {calls?.data.length ? <ul>{calls.data.map((vote: AccountVote) => <li key={vote.forecast_id}><Link to={`/forecast/${vote.forecast_id}`}>{vote.question}</Link><span>{vote.choice === 'yes' ? 'Yes' : 'No'}{vote.correct === null ? ' · pending' : vote.correct ? ' · right' : ' · wrong'}</span></li>)}</ul>
             : <p className="empty">You haven’t made a call yet. <Link to="/record">See open forecasts</Link>.</p>}
         </Activity>
+        {!user?.demo && <SettingAccountData />}
       </main>
     </SettingTemplate>
   );
