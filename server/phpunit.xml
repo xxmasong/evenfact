@@ -24,6 +24,10 @@
         <env name="CACHE_DRIVER" value="array"/>
         <env name="DB_CONNECTION" value="sqlite"/>
         <env name="DB_DATABASE" value=":memory:"/>
+        <env name="FIREBASE_API_KEY" value=""/>
+        <env name="FIREBASE_APP_ID" value=""/>
+        <env name="FIREBASE_AUTH_DOMAIN" value=""/>
+        <env name="FIREBASE_PROJECT_ID" value=""/>
         <env name="EVENFACT_AI_URL" value=""/>
         <env name="EVENFACT_AI_SECRET" value=""/>
         <env name="EVENFACT_FEED_PAUSE_MS" value="0"/>
