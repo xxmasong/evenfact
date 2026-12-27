@@ -2,7 +2,7 @@
 
 Novum is a news reader that groups the same story from 20 outlets, shows with citations what they agree and disagree on, and turns the news into checkable forecasts that are scored in public.
 
-**Live demo:** https://novum.xenitsystems.com/demo (resets nightly at midnight PHT) | **Read without an account:** https://novum.xenitsystems.com/browse | **Quality:** https://novum.xenitsystems.com/quality
+**Live demo:** https://novum.xenitsystems.com/demo (resets nightly at midnight (UTC+8)) | **Read without an account:** https://novum.xenitsystems.com/browse | **Quality:** https://novum.xenitsystems.com/quality
 
 ![Novum story page](docs/screenshot.png)
 
@@ -22,7 +22,7 @@ One event can produce many articles with different headlines, details, and empha
 - Saves stories for offline reading.
 - Supports personal accounts that sync follows, saved stories and forecast calls across devices.
 - Lets signed-in readers make yes/no forecast calls and see their own settled record.
-- Includes a shared demo account that resets nightly at midnight Philippine time.
+- Includes a shared demo account that resets nightly at midnight (UTC+8).
 - Explains why each story appears in a personal feed.
 - Publishes a status page for feeds and ingestion.
 - Publishes a quality page with eval results and limits.
@@ -108,7 +108,7 @@ The method uses a fixed golden set of real RSS headlines and summaries, a source
 - On the live demo, model answers for Ask are switched off; Ask shows the most relevant cited articles instead.
 - Forecasts are new, so the track record has no settled results yet.
 - Forecasts are estimates, not financial advice.
-- Philippine data covers peso rates, weather and yearly inflation only; fuel prices and the stock exchange are left out (PDF-only or paid sources).
+- The data page covers peso rates, weather and yearly inflation only; fuel prices and the stock exchange are left out (PDF-only or paid sources).
 
 ## Tech stack
 
@@ -135,7 +135,7 @@ php artisan serve
 
 The seed builds the demo research board from articles already in the database. On a fresh database, run `php artisan novum:ingest` and then `php artisan db:seed --class=BoardDemoSeeder`.
 
-To fill the Philippine data page once (about two years of history; the scheduler keeps it current daily), run `php artisan novum:series`. Until it has run, each series shows "No data yet".
+To fill the data page once (about two years of history; the scheduler keeps it current daily), run `php artisan novum:series`. Until it has run, each series shows "No data yet".
 
 Set `APP_URL`, `DB_CONNECTION`, and `DB_DATABASE`. Model-backed briefs are optional. To enable them, set `NOVUM_AI_URL`, `NOVUM_AI_SECRET`, and `NOVUM_AI_TIMEOUT`. Ask also uses `NOVUM_ASK_URL` and `NOVUM_ASK_SECRET`. Never commit either environment file.
 
@@ -173,4 +173,4 @@ Vitest covers forecast wording and date labels, follows, personal-feed reasons, 
 ## What's next
 
 - Add “Is X affected?” with cited exposure chains for companies, products, and places.
-- Add public Philippine fuel, inflation, foreign-exchange, market, and weather data series.
+- Add public fuel, inflation, foreign-exchange, market, and weather data series.

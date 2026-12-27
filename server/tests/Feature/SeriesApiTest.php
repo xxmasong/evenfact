@@ -27,7 +27,7 @@ class SeriesApiTest extends TestCase
     {
         $this->getJson('/api/news/series')
             ->assertOk()
-            ->assertJsonCount(9, 'data.series')
+            ->assertJsonCount(7, 'data.series')
             ->assertJsonPath('data.series.0.key', 'usd_php')
             ->assertJsonPath('data.series.0.status', 'no_data')
             ->assertJsonPath('data.series.0.latest', null)

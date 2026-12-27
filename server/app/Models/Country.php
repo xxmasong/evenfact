@@ -284,7 +284,7 @@ class Country extends ModelProps
         self::PA => [self::CODE => 'pa', self::NAME => 'Panama'],
         self::PY => [self::CODE => 'py', self::NAME => 'Paraguay'],
         self::PE => [self::CODE => 'pe', self::NAME => 'Peru'],
-        self::PH => [self::CODE => 'ph', self::NAME => 'Philippines'],
+        self::PH => [self::CODE => 'ph', self::NAME => 'PH'],
         self::PL => [self::CODE => 'pl', self::NAME => 'Poland'],
         self::PT => [self::CODE => 'pt', self::NAME => 'Portugal'],
         self::PR => [self::CODE => 'pr', self::NAME => 'Puerto Rico'],

@@ -38,7 +38,7 @@ class DemoBoard
         'OpenAI', 'TikTok', 'Samsung', 'Toyota', 'Shell', 'Disney', 'Intel', 'TSMC', 'SpaceX', 'X',
         'airlines', 'shipping', 'oil', 'gas', 'gold', 'rice', 'wheat', 'coffee', 'chips', 'semiconductors',
         'tariffs', 'electric vehicles', 'banks', 'tourism', 'insurance', 'crypto', 'bitcoin', 'steel',
-        'China', 'Ukraine', 'Russia', 'Philippines', 'Japan', 'India', 'Iran', 'Israel', 'Gaza', 'Taiwan',
+        'China', 'Ukraine', 'Russia', 'Japan', 'India', 'Iran', 'Israel', 'Gaza', 'Taiwan',
         'European Union', 'Germany', 'Venezuela', 'Mexico', 'Canada',
     ];
 
@@ -46,7 +46,7 @@ class DemoBoard
     private const MAX_PLACES = 3;
 
     private const PLACES = [
-        'China', 'Ukraine', 'Russia', 'Philippines', 'Japan', 'India', 'Iran', 'Israel', 'Gaza', 'Taiwan',
+        'China', 'Ukraine', 'Russia', 'Japan', 'India', 'Iran', 'Israel', 'Gaza', 'Taiwan',
         'European Union', 'Germany', 'Venezuela', 'Mexico', 'Canada',
     ];
 

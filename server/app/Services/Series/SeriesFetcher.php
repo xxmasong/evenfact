@@ -133,7 +133,7 @@ class SeriesFetcher
     }
 
     /**
-     * Yearly consumer price inflation for the Philippines.
+     * Yearly consumer price inflation, local series.
      *
      * @return array<string, float> 'YYYY-01-01' => percent
      */

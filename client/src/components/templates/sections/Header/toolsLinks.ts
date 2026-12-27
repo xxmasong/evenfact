@@ -16,7 +16,7 @@ export const toolsLinks = [
   },
   {
     path: '/data',
-    label: 'Philippine data',
+    label: 'Data',
     hint: 'Peso, weather and inflation, with forecasts',
   },
 ] as const;

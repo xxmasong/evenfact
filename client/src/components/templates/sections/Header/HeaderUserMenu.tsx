@@ -50,7 +50,7 @@ const HeaderUserMenu: React.FC<HeaderUserMenuProps> = ({
               <WrapperLink to="/account" role="menuitem" onClick={onDismiss}>
                 <HeaderUserMenuItemBlock>Your account</HeaderUserMenuItemBlock>
               </WrapperLink>
-              {demo && <p className="menu-note">Demo account · resets at midnight PHT</p>}
+              {demo && <p className="menu-note">Demo account · resets at midnight (UTC+8)</p>}
               {demo && <WrapperLink to="/signup" role="menuitem" onClick={onDismiss}><HeaderUserMenuItemBlock>Create your own account</HeaderUserMenuItemBlock></WrapperLink>}
               <HeaderUserMenuItemBlock
                 as="button"

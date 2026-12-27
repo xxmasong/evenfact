@@ -20,7 +20,7 @@ const ERRORS: Record<AffectedError, string> = {
   network: 'Novum could not be reached. Check the connection and try again.',
 };
 
-const EXAMPLES = ['Netflix', 'rice', 'airlines', 'Cebu'];
+const EXAMPLES = ['Netflix', 'rice', 'airlines', 'coffee'];
 
 const reducedMotion = () =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

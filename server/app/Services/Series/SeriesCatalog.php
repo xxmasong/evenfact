@@ -23,7 +23,6 @@ class SeriesCatalog
 {
     public const CITIES = [
         'manila' => ['name' => 'Manila', 'latitude' => 14.5995, 'longitude' => 120.9842],
-        'cebu' => ['name' => 'Cebu', 'latitude' => 10.3157, 'longitude' => 123.8854],
         'davao' => ['name' => 'Davao', 'latitude' => 7.1907, 'longitude' => 125.4553],
     ];
 
@@ -48,7 +47,7 @@ class SeriesCatalog
         }
 
         $series['ph_inflation'] = [
-            'name' => 'Philippine inflation (consumer prices, yearly)',
+            'name' => 'Inflation (consumer prices, yearly)',
             'unit' => '%',
             'source_name' => 'World Bank (FP.CPI.TOTL.ZG)',
             'source_url' => 'https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=PH',
@@ -73,7 +72,7 @@ class SeriesCatalog
     private static function fx(string $base, string $label): array
     {
         return [
-            'name' => "{$label} to Philippine peso",
+            'name' => "{$label} to peso (PHP)",
             'unit' => 'PHP',
             'source_name' => 'Frankfurter (European Central Bank reference rates)',
             'source_url' => 'https://frankfurter.dev/',

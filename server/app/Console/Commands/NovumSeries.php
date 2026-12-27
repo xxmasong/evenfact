@@ -13,7 +13,7 @@ class NovumSeries extends Command
 {
     protected $signature = 'novum:series {--only=* : Series keys to update (default: all)}';
 
-    protected $description = 'Fetch the Philippine data series (peso rates, weather, inflation) and upsert them.';
+    protected $description = 'Fetch the local data series (peso rates, weather, inflation) and upsert them.';
 
     public function handle(SeriesUpdater $updater, SeriesReport $report)
     {

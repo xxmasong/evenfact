@@ -11,4 +11,4 @@ SITE_PORT=5101 SITE_UPSTREAM=http://127.0.0.1:4000 node site/server.mjs
 | `SITE_PORT`, `SITE_HOST` | Where the front door listens (default `0.0.0.0:5100`) |
 | `SITE_UPSTREAM` | The running Novum app |
 
-`/browse` enters the reader, `/logout` returns to the landing page, and `/demo` is handled by the app's shared demo account. The demo resets at midnight Philippine time. No dependencies; Node 20 or later.
+`/browse` enters the reader, `/logout` returns to the landing page, and `/demo` is handled by the app's shared demo account. The demo resets at midnight (UTC+8). No dependencies; Node 20 or later.

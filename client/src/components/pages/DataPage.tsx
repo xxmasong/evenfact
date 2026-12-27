@@ -21,7 +21,7 @@ function DataPage() {
 
   return (
     <Block>
-      <h1>Philippine data</h1>
+      <h1>Data</h1>
       <p className="lede">Real numbers from free public sources, with simple forecasts and how wrong they usually are.</p>
 
       <div aria-live="polite" aria-busy={loading}>

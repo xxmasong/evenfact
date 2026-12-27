@@ -38,7 +38,7 @@ export default function DemoPage() {
         <h1>Demo terms</h1>
         <ul>
           <li>This is a shared public demo of Novum, provided by Xen IT Systems.</li>
-          <li>The news stories are real public reporting from the outlets shown. The demo account&apos;s saved stories, follows and votes are sample data, reset every night at 12:00 AM (Philippine time).</li>
+          <li>The news stories are real public reporting from the outlets shown. The demo account&apos;s saved stories, follows and votes are sample data, reset every night at 12:00 AM (UTC+8).</li>
           <li>Other visitors can see and change anything you enter. Don&apos;t enter personal, financial or confidential information.</li>
           <li>The demo is provided &quot;as is&quot;, without warranty, and may be unavailable at any time.</li>
           <li>Features that send email, contact other people or move money are switched off.</li>

@@ -53,15 +53,15 @@ class NovumSeriesTest extends TestCase
         ]);
         $fetcher = app(SeriesFetcher::class);
 
-        $observed = $fetcher->openMeteoArchive('cebu', '2026-12-20', '2026-12-21');
-        $previous = $fetcher->openMeteoPreviousRuns('cebu');
+        $observed = $fetcher->openMeteoArchive('davao', '2026-12-20', '2026-12-21');
+        $previous = $fetcher->openMeteoPreviousRuns('davao');
 
         $this->assertSame(['2026-12-20' => 32.0, '2026-12-21' => 32.0], $observed['temperature_2m_max']);
         $this->assertSame(['2026-12-20' => 2.0, '2026-12-21' => 2.0], $observed['precipitation_sum']);
         // Daily max of the hourly forecasts, and the 24-hour rain total.
         $this->assertSame(32.5, $previous['temperature_2m_max'][1]['2026-12-20']);
         $this->assertSame(2.4, $previous['precipitation_sum'][7]['2026-12-21']);
-        Http::assertSent(fn ($request) => str_contains($request->url(), 'latitude=10.3157') && str_contains($request->url(), 'timezone=Asia%2FManila'));
+        Http::assertSent(fn ($request) => str_contains($request->url(), 'latitude=7.1907') && str_contains($request->url(), 'timezone=Asia%2FManila'));
     }
 
     public function test_world_bank_fetcher_skips_missing_years(): void
@@ -81,7 +81,7 @@ class NovumSeriesTest extends TestCase
         SeriesFixtures::fake(self::TODAY);
 
         $this->artisan('novum:series')
-            ->expectsOutputToContain('Series: 9 checked, 0 failed')
+            ->expectsOutputToContain('Series: 7 checked, 0 failed')
             ->assertSuccessful();
 
         $this->assertSame(count(SeriesCatalog::all()), Series::count());
@@ -131,13 +131,13 @@ class NovumSeriesTest extends TestCase
 
         $this->artisan('novum:series')
             ->expectsOutputToContain('usd_php: HTTP 503')
-            ->expectsOutputToContain('Series: 9 checked, 2 failed')
+            ->expectsOutputToContain('Series: 7 checked, 2 failed')
             ->assertSuccessful();
 
         $this->assertSame(0, $this->points('usd_php'));
         $this->assertSame(0, $this->points('eur_php'));
         $this->assertStringContainsString('HTTP 503', Series::where('key', 'usd_php')->value('last_error'));
-        $this->assertSame(730, $this->points('cebu_temp_max'));
+        $this->assertSame(730, $this->points('davao_temp_max'));
         $this->assertSame(20, $this->points('ph_inflation'));
         Log::shouldHaveReceived('warning')->withArgs(fn ($message) => $message === 'novum:series fetch failed')->twice();
     }
