@@ -77,6 +77,7 @@ const NotFound = configuredAsyncComponentLoader(
 );
 const AuthPage = configuredAsyncComponentLoader(() => import('@/features/auth/AuthRoute'));
 const DemoPage = configuredAsyncComponentLoader(() => import('@/components/pages/DemoPage'), { fallback: <PageTemplate /> });
+const DemoTermsPage = configuredAsyncComponentLoader(() => import('@/components/pages/DemoTermsPage'), { fallback: <PageTemplate /> });
 
 function PageRouter() {
   const { user, validating } = useAuth();
@@ -108,6 +109,7 @@ function PageRouter() {
       <Route path="/forgot-password" component={AuthPage} exact />
       <Route path="/reset-password" component={AuthPage} exact />
       <Route path="/demo" component={DemoPage} exact />
+      <Route path="/demo/terms" component={DemoTermsPage} exact />
       <Route path="/account" exact render={() => validating ? <PageTemplate /> : user ? <SettingPage /> : <Redirect to="/login" />} />
       <Route path={`/account/*`} render={() => <Redirect to="/account" />}/>
       <Route path={`/*`} render={() => <Redirect to="/" />}/>
