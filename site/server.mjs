@@ -89,7 +89,10 @@ function proxy(req, res) {
       const html = Buffer.concat(chunks).toString()
         .replace(/<\/head>/i, `${HEAD}</head>`)
         .replace(/<\/body>(?![\s\S]*<\/body>)/i, `${BODY}</body>`);
-      const headers = { ...up.headers, ...SECURITY_HEADERS, 'set-cookie': appCookie(req) };
+      const headers = { ...up.headers, ...SECURITY_HEADERS };
+      // Only a real page visit counts as "using the app"; background fetches
+      // must not bring the cookie back after sign-out.
+      if ((req.headers['sec-fetch-mode'] || 'navigate') === 'navigate') headers['set-cookie'] = appCookie(req);
       delete headers['content-length'];
       res.writeHead(up.statusCode || 200, headers);
       res.end(html);
