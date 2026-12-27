@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { authenticate, responseErrors } from '../api/authApi';
-import { AuthCard, AuthLayout, FormError, OAuthButtons, OrDivider, PasswordField, PasswordStrength, SubmitButton, TextField } from '../components';
+import { AuthCard, AuthLayout, FormError, LegalLine, OAuthButtons, OrDivider, PasswordField, PasswordStrength, SubmitButton, TextField } from '../components';
 import { AUTH_COPY, AUTH_ROUTES, FIELD_REQUIRED, isValidPassword } from '../constants';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useOAuthSignIn } from '../hooks/useOAuthSignIn';
@@ -59,6 +59,7 @@ export default function SignupPage() {
           {error ? <FormError>{error}</FormError> : null}
           <SubmitButton pending={pending}>Create account</SubmitButton>
         </form>
+        <LegalLine />
         <p className="auth-footer">Already have an account? <Link to={AUTH_ROUTES.LOGIN}>Sign in</Link></p>
       </AuthCard>
     </AuthLayout>

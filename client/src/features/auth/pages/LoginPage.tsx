@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { authenticate, responseErrors } from '../api/authApi';
-import { AuthCard, AuthLayout, FormError, OAuthButtons, OrDivider, PasswordField, SubmitButton, TextField } from '../components';
+import { AuthCard, AuthLayout, FormError, LegalLine, OAuthButtons, OrDivider, PasswordField, SubmitButton, TextField } from '../components';
 import { AUTH_COPY, AUTH_ROUTES, FIELD_REQUIRED } from '../constants';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useOAuthSignIn } from '../hooks/useOAuthSignIn';
@@ -51,6 +51,7 @@ export default function LoginPage() {
           {error ? <FormError>{error}</FormError> : null}
           <SubmitButton pending={pending}>Sign in</SubmitButton>
         </form>
+        <LegalLine />
         <p className="auth-footer">New to Novum? <Link to={AUTH_ROUTES.SIGNUP}>Create an account</Link></p>
       </AuthCard>
     </AuthLayout>

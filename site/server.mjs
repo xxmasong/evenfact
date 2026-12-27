@@ -112,6 +112,9 @@ async function handle(req, res) {
   if (['/manifest.webmanifest', '/sw.js', '/offline.html'].includes(path)) {
     if (await serveFile(res, path.slice(1))) return;
   }
+  if (path === '/terms' || path === '/privacy') {
+    if (await serveFile(res, `${path.slice(1)}.html`)) return;
+  }
   if (path === '/browse') return redirect(res, '/', { 'set-cookie': appCookie(req) });
   if (path === '/logout') return redirect(res, '/', { 'set-cookie': appCookie(req, 0) });
 

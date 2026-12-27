@@ -7,3 +7,4 @@ export * from './PasswordField';
 export * from './PasswordStrength';
 export * from './SubmitButton';
 export * from './TextField';
+export * from './LegalLine';

@@ -48,6 +48,7 @@ export default function DemoPage() {
           <span>I have read and agree to the Demo Terms of Use</span>
         </label>
         <Link to="/demo/terms">Read the full Demo Terms of Use</Link>
+        <a href="/privacy">Privacy Policy</a>
         {error && <p role="alert">{error}</p>}
         <button key={String(agreed)} type="button" disabled={!agreed || pending} aria-busy={pending} onClick={open}>
           {pending ? 'Opening…' : 'Open the demo'}
@@ -64,7 +65,7 @@ const Wrap = styled.main`
   li + li { margin-top: 8px; }
   label { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; cursor: pointer; }
   input { flex: none; width: 22px; height: 22px; accent-color: ${themedPalette.ink}; }
-  a { display: inline-flex; align-items: center; min-height: 44px; color: ${themedPalette.cite}; font-weight: 700; text-decoration: none; }
+  a { margin-right: 16px; display: inline-flex; align-items: center; min-height: 44px; color: ${themedPalette.cite}; font-weight: 700; text-decoration: none; }
   button {
     display: block; width: 100%; min-height: 46px; margin-top: 12px; border: 1px solid ${themedPalette.ink};
     border-radius: 10px; background: ${themedPalette.ink}; color: ${themedPalette.paper};

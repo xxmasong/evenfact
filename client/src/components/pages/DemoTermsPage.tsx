@@ -26,7 +26,7 @@ export default function DemoTermsPage() {
           <li><b>Governing law.</b> These Terms are governed by the laws of the Republic of the Philippines.</li>
           <li><b>Contact.</b> Questions about these Terms: <a href="mailto:masongxeno@gmail.com">masongxeno@gmail.com</a>.</li>
         </ol>
-        <Link to="/demo">Back to the demo</Link>
+        <Link to="/demo">Back to the demo</Link> · <a href="/privacy">Privacy Policy</a>
       </Wrap>
     </PageTemplate>
   );
