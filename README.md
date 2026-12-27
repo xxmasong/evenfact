@@ -1,6 +1,8 @@
 # Evenfact
 
-Evenfact is a news reader that groups the same story from 20 outlets, shows with citations what they agree and disagree on, and turns the news into checkable forecasts that are scored in public.
+**Every story, every side, with sources.**
+
+Evenfact is a news reader that groups one news event from every outlet into one story, writes a 3-5 line brief where each line links to its source, and shows where outlets agree, partly agree or clash. It also turns the news into checkable forecasts that are scored in public.
 
 **Live demo:** https://evenfact.xenitsystems.com/demo (resets nightly at midnight (UTC+8)) | **Read without an account:** https://evenfact.xenitsystems.com/browse | **Quality:** https://evenfact.xenitsystems.com/quality
 
@@ -22,7 +24,10 @@ One event can produce many articles with different headlines, details, and empha
 - Saves stories for offline reading.
 - Supports personal accounts that sync follows, saved stories and forecast calls across devices.
 - Lets signed-in readers make yes/no forecast calls and see their own settled record.
-- Includes a shared demo account that resets nightly at midnight (UTC+8).
+- Has a landing page, and email or Google sign-in (the Google ID token is verified on our own server).
+- Offers a one-click demo at `/demo` with fictional data, a demo terms step and live avatars showing who else is in it. It resets nightly at midnight (UTC+8), with a maintenance notice that pauses actions.
+- Lets users download their data or delete their account.
+- Has Terms, Privacy and Demo terms pages with contents, short summaries and print or PDF.
 - Explains why each story appears in a personal feed.
 - Publishes a status page for feeds and ingestion.
 - Publishes a quality page with eval results and limits.
