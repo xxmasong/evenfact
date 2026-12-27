@@ -5,7 +5,7 @@
   "homepage": ".",
   "repository": {
     "type": "git",
-    "url": "https://github.com/xxmasong/novum-news-aggregator.git"
+    "url": "https://github.com/xxmasong/evenfact.git"
   },
   "license": "MIT",
   "scripts": {

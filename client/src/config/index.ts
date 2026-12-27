@@ -7,7 +7,7 @@ const title = 'Evenfact - News Aggregator';
 
 const email = 'masongxeno@gmail.com';
 
-const repository = 'https://github.com/xxmasong/novum-news-aggregator';
+const repository = 'https://github.com/xxmasong/evenfact';
 
 const messages = {
   app: {
