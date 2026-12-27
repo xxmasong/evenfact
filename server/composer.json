@@ -1,7 +1,7 @@
 {
     "name": "laravel/laravel",
     "type": "project",
-    "description": "API server for the Novum news aggregator.",
+    "description": "API server for the Evenfact news aggregator.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {

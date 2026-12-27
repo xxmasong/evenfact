@@ -17,7 +17,7 @@ import type { Story, StoryView } from '@/types/story';
 
 export type ReaderValue = {
   ready: boolean;
-  /** Signed in to a Novum account: changes sync to the server. */
+  /** Signed in to an Evenfact account: changes sync to the server. */
   syncing: boolean;
   follows: Follow[];
   saved: SavedStory[];

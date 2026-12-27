@@ -2,8 +2,8 @@
 // and story lists go to the network first and fall back to the last copy, so
 // the app opens offline and saved stories (kept by the app in IndexedDB) can
 // be read; hashed build files are served from cache.
-const CACHE = 'novum-site-v5';
-const APP = 'novum-app-v2';
+const CACHE = 'evenfact-site-v6';
+const APP = 'evenfact-app-v3';
 const IMAGES = 'novum-saved-images'; // filled by the app when a story is saved
 const KEEP = [CACHE, APP, IMAGES];
 const SHELL = ['/offline.html', '/site/theme.js', '/site/icon.svg'];

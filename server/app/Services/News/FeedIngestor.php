@@ -136,7 +136,7 @@ class FeedIngestor
     }
 
     /**
-     * Map an item's own tags, or its link path, to a Novum category slug.
+     * Map an item's own tags, or its link path, to an Evenfact category slug.
      *
      * @param  string[]  $categories
      * @param  string  $link

@@ -9,7 +9,7 @@ use Illuminate\Console\Command;
 class NovumDemoReset extends Command
 {
     protected $signature = 'novum:demo-reset {--window}';
-    protected $description = 'Restore the shared Novum demo account';
+    protected $description = 'Restore the shared Evenfact demo account';
 
     public function handle(DemoAccount $demo): int
     {

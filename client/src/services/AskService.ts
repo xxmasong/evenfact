@@ -12,7 +12,7 @@ export class AskFailure extends Error {
   }
 }
 
-/** Asks Novum a question. Throws AskFailure on a failed request. */
+/** Asks Evenfact a question. Throws AskFailure on a failed request. */
 export const ask = async (q: string): Promise<AskResponse> => {
   let response;
   try {

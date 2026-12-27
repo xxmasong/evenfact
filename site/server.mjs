@@ -1,4 +1,4 @@
-// Public front door for Novum. Reading is open; the cookie only chooses
+// Public front door for Evenfact. Reading is open; the cookie only chooses
 // between the product landing page and the application shell.
 import { createServer, request as httpRequest } from 'node:http';
 import { connect } from 'node:net';

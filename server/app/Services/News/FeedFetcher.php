@@ -13,7 +13,7 @@ use Throwable;
 |--------------------------------------------------------------------------
 |
 | Downloads feeds politely: one request at a time with a pause between
-| them, a Novum User-Agent, short timeouts, and conditional requests so an
+| them, an Evenfact User-Agent, short timeouts, and conditional requests so an
 | unchanged feed costs the outlet a 304 instead of a full download.
 |
 */

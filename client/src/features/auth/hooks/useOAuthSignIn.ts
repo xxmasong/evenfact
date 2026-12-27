@@ -19,7 +19,7 @@ const load = async (config: { apiKey: string; authDomain: string; projectId: str
   return { auth, instance: auth.getAuth(app) };
 };
 
-/** Google popup sign-in followed by the Novum token exchange. */
+/** Google popup sign-in followed by the Evenfact token exchange. */
 export const useOAuthSignIn = (onSuccess: () => void) => {
   const config = useAuthConfig();
   const sdk = useRef<Promise<Awaited<ReturnType<typeof load>>> | null>(null);

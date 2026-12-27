@@ -44,7 +44,7 @@ class BoardController extends Controller
     public const FACT_DESTROY = 'factDestroy';
 
     public const READ_ONLY = 'Viewers can read the board but not change it.';
-    public const DISCLAIMER = 'Research notes from recent news. Not financial advice; Novum does not recommend buying or selling anything.';
+    public const DISCLAIMER = 'Research notes from recent news. Not financial advice; Evenfact does not recommend buying or selling anything.';
     private const HISTORY_LIMIT = 100;
 
     public function __construct(private AffectedChecker $checker)

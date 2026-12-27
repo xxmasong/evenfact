@@ -15,7 +15,7 @@ class SeriesController extends Controller
 
     public const SERIES = 'series';
     public const SHOW = 'show';
-    public const DISCLAIMER = 'Estimates, not financial advice. Novum does not recommend buying or selling anything.';
+    public const DISCLAIMER = 'Estimates, not financial advice. Evenfact does not recommend buying or selling anything.';
     public const LIMITS = 'Fuel prices and the stock exchange are not included: their public data is PDF-only or paid.';
 
     public function __construct(private SeriesReport $report)

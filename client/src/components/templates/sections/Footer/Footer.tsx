@@ -12,7 +12,7 @@ function Footer() {
     <FooterContainer>
       <Row>
         <span>
-          <b>Novum</b> · a project by{' '}
+          <b>Evenfact</b> · a project by{' '}
           <a href="https://xenitsystems.com" target="_blank" rel="noopener noreferrer">
             <b>Xen IT Systems</b>
           </a>
@@ -23,7 +23,7 @@ function Footer() {
           <Link to="/search">Search</Link>
           <Link to="/saved">Saved</Link>
           <Link to="/status">Status</Link>
-          <Link to="/quality">How Novum checks its briefs</Link>
+          <Link to="/quality">How Evenfact checks its briefs</Link>
           {user && <Link to="/account">Settings</Link>}
         </nav>
       </Row>

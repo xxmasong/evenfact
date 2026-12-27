@@ -52,7 +52,7 @@ export default function LoginPage() {
           <SubmitButton pending={pending}>Sign in</SubmitButton>
         </form>
         <LegalLine />
-        <p className="auth-footer">New to Novum? <Link to={AUTH_ROUTES.SIGNUP}>Create an account</Link></p>
+        <p className="auth-footer">New to Evenfact? <Link to={AUTH_ROUTES.SIGNUP}>Create an account</Link></p>
       </AuthCard>
     </AuthLayout>
   );

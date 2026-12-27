@@ -156,7 +156,7 @@ class BoardRouteProps extends RouteProps
         parent::MESSAGES => [
             parent::REQUEST => [
                 self::ARTICLE_ID . '.required' => 'Every fact needs a source article.',
-                self::ARTICLE_ID . '.exists' => 'That source article is not in Novum.',
+                self::ARTICLE_ID . '.exists' => 'That source article is not in Evenfact.',
             ],
             parent::RESPONSE => [],
         ],

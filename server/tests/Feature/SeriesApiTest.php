@@ -70,7 +70,7 @@ class SeriesApiTest extends TestCase
         $response = $this->getJson('/api/news/series/usd_php')
             ->assertOk()
             ->assertJsonPath('data.forecast.method', 'damped_trend')
-            ->assertJsonPath('data.forecast.label', 'Novum estimate (damped trend)')
+            ->assertJsonPath('data.forecast.label', 'Evenfact estimate (damped trend)')
             ->assertJsonPath('data.forecast.band_level', 0.8)
             ->assertJsonCount(10, 'data.forecast.points')
             ->assertJsonCount(10, 'data.band')

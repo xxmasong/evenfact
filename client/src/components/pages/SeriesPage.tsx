@@ -30,11 +30,11 @@ function SeriesPage({ match }: RouteComponentProps<{ key: string }>) {
           </Loading>
         )}
         {failed === 'missing' && (
-          <Notice role="alert"><p>Novum does not track this series.</p></Notice>
+          <Notice role="alert"><p>Evenfact does not track this series.</p></Notice>
         )}
         {failed === 'network' && !data && (
           <Notice role="alert">
-            <p>Novum could not be reached. Check the connection and try again.</p>
+            <p>Evenfact could not be reached. Check the connection and try again.</p>
             <button type="button" onClick={retry}>Try again</button>
           </Notice>
         )}
@@ -70,7 +70,7 @@ function SeriesView({ data }: { data: SeriesDetail }) {
           </span>
         </Headline>
       ) : (
-        <Notice><p>No data yet. The source has not answered so far; Novum shows nothing rather than guessing.</p></Notice>
+        <Notice><p>No data yet. The source has not answered so far; Evenfact shows nothing rather than guessing.</p></Notice>
       )}
 
       {actual.length > 1 && (
@@ -105,7 +105,7 @@ function SeriesView({ data }: { data: SeriesDetail }) {
           )}
           {(method === 'damped_trend' || method === 'seasonal_naive') && (
             <p>
-              The dashed line is a simple statistical estimate by Novum
+              The dashed line is a simple statistical estimate by Evenfact
               ({method === 'damped_trend' ? 'a trend that flattens out over time' : 'the value one season earlier'}), picked because
               it missed least when replayed over the last {backtest?.points ?? 0} {series.frequency === 'annual' ? 'years' : 'points'}.
               The band shows where 8 in 10 of those misses fell. It knows nothing about the news.

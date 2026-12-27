@@ -15,7 +15,7 @@ import { AskError } from '@/types/ask';
 const ERRORS: Record<AskError, string> = {
   rate: 'That was a lot of questions in a minute. Wait a moment, then try again.',
   invalid: 'Ask a question between 3 and 300 characters.',
-  network: 'Novum could not be reached. Check the connection and try again.',
+  network: 'Evenfact could not be reached. Check the connection and try again.',
 };
 
 export const reducedMotion = () =>
@@ -78,7 +78,7 @@ function AskPanel() {
   return (
     <Block>
       <h1>Ask the news</h1>
-      <p className="lede">Answers come only from Novum's articles of the last three days, and every line shows its source.</p>
+      <p className="lede">Answers come only from Evenfact's articles of the last three days, and every line shows its source.</p>
       <AskForm initial={q} busy={loading} onAsk={onAsk} />
 
       {!q && <AskChips label="Try a top story" items={suggested} onPick={onAsk} />}
@@ -86,7 +86,7 @@ function AskPanel() {
       <div ref={status} aria-live="polite" aria-busy={loading}>
         {loading && (
           <Loading>
-            <span>Reading Novum's recent articles…</span>
+            <span>Reading Evenfact's recent articles…</span>
             <Skeleton width="96%" />
             <Skeleton width="88%" />
             <Skeleton width="62%" />
@@ -108,7 +108,7 @@ function AskPanel() {
               <AskAnswer sentences={data.answer.sentences} sources={data.sources} active={active} onCite={onCite} />
             ) : (
               <Notice>
-                <p>{data.note || "Novum's recent articles don't cover that."}</p>
+                <p>{data.note || "Evenfact's recent articles don't cover that."}</p>
               </Notice>
             )}
             <AskChips

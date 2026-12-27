@@ -5,16 +5,16 @@ import '../styles.css';
 export const AuthLayout = ({ children }: { children: React.ReactNode }) => (
   <main className="auth-page">
     <section className="auth-main">
-      <Link className="auth-brand" to="/" aria-label="Novum home"><span>N</span>Novum</Link>
+      <Link className="auth-brand" to="/" aria-label="Evenfact home"><span>N</span>Evenfact</Link>
       <div className="auth-content">{children}</div>
-      <small>© 2026 Novum</small>
+      <small>© 2026 Evenfact</small>
     </section>
     <aside className="auth-panel">
       <div className="auth-panel-copy">
         <h2>{AUTH_COPY.panelTitle}</h2>
         <p>{AUTH_COPY.panelBody}</p>
       </div>
-      <article className="auth-story-mock" aria-label="Example Novum story card">
+      <article className="auth-story-mock" aria-label="Example Evenfact story card">
         <div><span>WORLD</span><small>4 sources</small></div>
         <h3>Coastal cities agree on a shared resilience plan</h3>
         <p>Officials outlined a joint timetable, with funding details expected after the next council meetings.</p>

@@ -6,7 +6,7 @@ use App\Services\Board\DemoBoard;
 use Illuminate\Database\Seeder;
 
 /**
- * The demo research board, built from the articles already in Novum.
+ * The demo research board, built from the articles already in Evenfact.
  * Runs with `migrate --seed`; after the first ingest, run it again with
  * `php artisan db:seed --class=BoardDemoSeeder`. It never adds to a board that has items.
  */

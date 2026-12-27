@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 | Demo Board
 |--------------------------------------------------------------------------
 |
-| Fills the team board from the articles Novum already holds: subjects are
+| Fills the team board from the articles Evenfact already holds: subjects are
 | names that recur in those articles, and every fact quotes and cites one
 | of them. Nothing is made up; with no articles, nothing is added.
 |
@@ -178,7 +178,7 @@ class DemoBoard
 
     /**
      * Seeds the team board. Returns the number of items added; 0 when the board already has items
-     * or Novum has no articles that share names.
+     * or Evenfact has no articles that share names.
      */
     public function seed(?User $owner = null): int
     {
@@ -239,7 +239,7 @@ class DemoBoard
                 $note = $item->notes()->create([
                     'user_id' => $owner?->id,
                     'body' => sprintf(
-                        'Added for the demo: %d recent Novum %s %s. The stage was picked for the demo.',
+                        'Added for the demo: %d recent Evenfact %s %s. The stage was picked for the demo.',
                         $mentions->count(),
                         $mentions->count() === 1 ? 'article mentions' : 'articles mention',
                         $subject,

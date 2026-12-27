@@ -17,7 +17,7 @@ type AffectedError = 'rate' | 'invalid' | 'network';
 const ERRORS: Record<AffectedError, string> = {
   rate: 'That was a lot of checks in a minute. Wait a moment, then try again.',
   invalid: 'Enter a subject between 2 and 60 characters.',
-  network: 'Novum could not be reached. Check the connection and try again.',
+  network: 'Evenfact could not be reached. Check the connection and try again.',
 };
 
 const EXAMPLES = ['Netflix', 'rice', 'airlines', 'coffee'];
@@ -93,7 +93,7 @@ function AffectedPage() {
   return (
     <Block>
       <h1>Is it affected?</h1>
-      <p className="lede">Type a company, product, place or industry. Novum checks recent news and shows the chain, with sources.</p>
+      <p className="lede">Type a company, product, place or industry. Evenfact checks recent news and shows the chain, with sources.</p>
 
       <Form role="search" onSubmit={onSubmit}>
         <label htmlFor="affected-q" className="sr-only">Company, product, place or industry</label>
@@ -123,7 +123,7 @@ function AffectedPage() {
       <div aria-live="polite" aria-busy={loading}>
         {loading && (
           <Loading>
-            <span>Reading Novum's recent articles…</span>
+            <span>Reading Evenfact's recent articles…</span>
             <Skeleton width="96%" />
             <Skeleton width="88%" />
             <Skeleton width="62%" />

@@ -37,7 +37,7 @@ class AccountDataController extends Controller
             'board_facts' => $mine(BoardFact::class, 'created_by'),
         ];
 
-        return response()->json($data, 200, ['Content-Disposition' => 'attachment; filename="novum-my-data.json"'], JSON_PRETTY_PRINT);
+        return response()->json($data, 200, ['Content-Disposition' => 'attachment; filename="evenfact-my-data.json"'], JSON_PRETTY_PRINT);
     }
 
     public function destroy(Request $request)

@@ -21,8 +21,8 @@ const HeaderUserIcon: React.FC<HeaderUserIconProps> = ({ user, onClick, expanded
     <HeaderUserIconBlock
       type="button"
       onClick={onClick}
-      aria-label={user ? `Account${user.name ? `: ${user.name}` : ''}` : 'Novum account'}
-      title={user ? undefined : 'Novum account'}
+      aria-label={user ? `Account${user.name ? `: ${user.name}` : ''}` : 'Evenfact account'}
+      title={user ? undefined : 'Evenfact account'}
       aria-haspopup="menu"
       aria-expanded={!!expanded}
     >

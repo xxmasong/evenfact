@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Cache;
 |--------------------------------------------------------------------------
 |
 | Builds what the API returns for a series: the observed points, the
-| forecast (Novum's own or the provider's), the 80% band and the typical
+| forecast (Evenfact's own or the provider's), the 80% band and the typical
 | error, all labelled. Forecasts are computed from the stored points and
 | cached until a new point arrives; they are never written back as data.
 |
@@ -26,8 +26,8 @@ class SeriesReport
     public const DAILY_HISTORY = 180;
 
     public const LABELS = [
-        SeriesForecaster::DAMPED => 'Novum estimate (damped trend)',
-        SeriesForecaster::SEASONAL_NAIVE => 'Novum estimate (seasonal-naive)',
+        SeriesForecaster::DAMPED => 'Evenfact estimate (damped trend)',
+        SeriesForecaster::SEASONAL_NAIVE => 'Evenfact estimate (seasonal-naive)',
         'provider' => 'Open-Meteo forecast',
     ];
 

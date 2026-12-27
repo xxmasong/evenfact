@@ -1,7 +1,7 @@
 {
  "name": "novum-golden-v1",
  "createdAt": "2026-12-24",
- "source": "Live Novum database on 2026-12-24: every story with 2 or more outlets that had a current model brief (17), plus 8 more multi-source stories. Article text is the public RSS title and description only.",
+ "source": "Live Evenfact database on 2026-12-24: every story with 2 or more outlets that had a current model brief (17), plus 8 more multi-source stories. Article text is the public RSS title and description only.",
  "baselineNote": "baseline holds the brief stored in production at snapshot time, made by prompt 1 from exactly these articles (brief_hash matched articles_hash).",
  "stories": [
   {

@@ -3,7 +3,7 @@ import isMobile from '@/utils/is-mobile';
 import type { Notifications } from '../types/types';
 import themes from './themes';
 
-const title = 'Novum - News Aggregator';
+const title = 'Evenfact - News Aggregator';
 
 const email = 'masongxeno@gmail.com';
 

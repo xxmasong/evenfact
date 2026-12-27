@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 | Ask Controller
 |--------------------------------------------------------------------------
 |
-| POST /api/news/ask {q}: answers a question from Novum's recent articles
+| POST /api/news/ask {q}: answers a question from Evenfact's recent articles
 | only. Contract: docs/ASK-API.md.
 |
 */
@@ -24,7 +24,7 @@ class AskController extends Controller
 {
     public const ASK = 'ask';
 
-    public const NOT_COVERED = "Novum's recent articles don't cover that.";
+    public const NOT_COVERED = "Evenfact's recent articles don't cover that.";
     public const UNAVAILABLE = 'Answers are unavailable right now; here are the most relevant articles.';
 
     public function __construct(

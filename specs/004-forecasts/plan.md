@@ -1,6 +1,6 @@
 # Plan
 
-Stack stays as it is: Laravel 10 + SQLite (server), React 18 + Vite + styled-components (client), Cloudflare Workers AI (models). Dealflow's useful parts are rebuilt inside Novum's Laravel, not run as a second service.
+Stack stays as it is: Laravel 10 + SQLite (server), React 18 + Vite + styled-components (client), Cloudflare Workers AI (models). Dealflow's useful parts are rebuilt inside Evenfact's Laravel, not run as a second service.
 
 ## Phase 1: the ledger and the cards (no new data sources)
 - Tables: `forecasts` (id, area, question, rule, deadline_at, probability, range_low, range_high, unit, action, story_id, status, outcome, resolved_at, resolution_source, supersedes_id, created_at), `forecast_sources` (forecast_id, article_id), `ledger_days` (day, row_count, sha256).

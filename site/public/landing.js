@@ -11,7 +11,7 @@
     hints.forEach(function (h) { h.hidden = on || standalone; });
   };
   show(false);
-  if (standalone) hints.forEach(function (h) { h.textContent = 'Novum is installed on this device.'; h.hidden = false; });
+  if (standalone) hints.forEach(function (h) { h.textContent = 'Evenfact is installed on this device.'; h.hidden = false; });
 
   addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
@@ -21,7 +21,7 @@
   addEventListener('appinstalled', function () {
     deferred = null;
     show(false);
-    hints.forEach(function (h) { h.textContent = 'Novum is installed. Open it from your home screen.'; h.hidden = false; });
+    hints.forEach(function (h) { h.textContent = 'Evenfact is installed. Open it from your home screen.'; h.hidden = false; });
   });
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {

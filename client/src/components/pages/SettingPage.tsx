@@ -25,7 +25,7 @@ function SettingPage() {
       <main>
         <h1>Your account</h1>
         <p className="lede">Your reading preferences and activity.</p>
-        {welcome && <Info><b>Welcome to Novum.</b><span><Link to="/account">Follow topics</Link>, <Link to="/saved">save stories</Link>, and <Link to="/record">call a forecast</Link> to make Novum yours.</span></Info>}
+        {welcome && <Info><b>Welcome to Evenfact.</b><span><Link to="/account">Follow topics</Link>, <Link to="/saved">save stories</Link>, and <Link to="/record">call a forecast</Link> to make Evenfact yours.</span></Info>}
         {user?.demo ? <Info><b>Demo account.</b><span>Changes reset every night at midnight (UTC+8). <Link to="/signup">Create your own account</Link>.</span></Info> : <SettingUserProfileContainer />}
         <SettingRowsContainer />
         <Activity>

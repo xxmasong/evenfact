@@ -47,5 +47,5 @@ export function boardError(reason: any): string {
     return first || 'Check the details and try again.';
   }
 
-  return 'Novum could not be reached. Check the connection and try again.';
+  return 'Evenfact could not be reached. Check the connection and try again.';
 }

@@ -58,7 +58,7 @@ class NovumIngestTest extends TestCase
         $this->assertSame('technology', NewsArticle::where(NewsArticle::TITLE, 'like', '%vector search%')->value(NewsArticle::CATEGORY));
         $this->assertSame('sports', NewsArticle::where(NewsArticle::TITLE, 'like', 'Champions League%')->value(NewsArticle::CATEGORY));
 
-        Http::assertSent(fn (Request $request) => str_starts_with($request->header('User-Agent')[0] ?? '', 'Novum/'));
+        Http::assertSent(fn (Request $request) => str_starts_with($request->header('User-Agent')[0] ?? '', 'Evenfact/'));
     }
 
     public function test_a_second_run_adds_no_duplicates_and_keeps_story_ids(): void

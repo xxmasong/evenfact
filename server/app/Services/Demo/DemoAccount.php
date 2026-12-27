@@ -17,7 +17,7 @@ use Illuminate\Support\Str;
 
 class DemoAccount
 {
-    public const EMAIL = 'demo@novum.invalid';
+    public const EMAIL = 'demo@evenfact.invalid';
 
     public function ensure(): User
     {
@@ -111,7 +111,7 @@ class DemoAccount
                     'outlet' => $source,
                     'outletUrl' => 'https://example.com',
                     'publishedAt' => now()->subDays($index + 1)->subHours($sourceIndex)->utc()->toIso8601ZuluString(),
-                    'description' => 'A fictional report prepared for the Novum demo account.',
+                    'description' => 'A fictional report prepared for the Evenfact demo account.',
                     'image' => null,
                 ];
             }

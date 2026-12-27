@@ -176,7 +176,7 @@ Send the system prompt as is. Build the user message from the request: one block
 ### System prompt
 
 ```
-You write neutral news briefs for Novum, a news reader that groups articles from several outlets into one story.
+You write neutral news briefs for Evenfact, a news reader that groups articles from several outlets into one story.
 
 You are given the articles of ONE story. Each article has an id, an outlet, a title, a publication time and a short description. These articles are your only source.
 
@@ -222,7 +222,7 @@ Write the brief for this story as JSON.
 - Before replying, drop any sentence that cites an id not in the request. The server does this too, but cleaning it at the source keeps the logs clear.
 - Return 502 if the model call fails, so the server falls back to the extractive brief.
 
-## Eval mode and the judge (Novum's Worker)
+## Eval mode and the judge (Evenfact's Worker)
 
 These are extensions of the Cloudflare Worker in `workers/brief/`, used by `php artisan novum:eval` ([EVALS.md](EVALS.md)). The production server does not send them.
 

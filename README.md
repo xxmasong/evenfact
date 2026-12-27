@@ -1,10 +1,10 @@
-# Novum
+# Evenfact
 
-Novum is a news reader that groups the same story from 20 outlets, shows with citations what they agree and disagree on, and turns the news into checkable forecasts that are scored in public.
+Evenfact is a news reader that groups the same story from 20 outlets, shows with citations what they agree and disagree on, and turns the news into checkable forecasts that are scored in public.
 
-**Live demo:** https://novum.xenitsystems.com/demo (resets nightly at midnight (UTC+8)) | **Read without an account:** https://novum.xenitsystems.com/browse | **Quality:** https://novum.xenitsystems.com/quality
+**Live demo:** https://evenfact.xenitsystems.com/demo (resets nightly at midnight (UTC+8)) | **Read without an account:** https://evenfact.xenitsystems.com/browse | **Quality:** https://evenfact.xenitsystems.com/quality
 
-![Novum story page](docs/screenshot.png)
+![Evenfact story page](docs/screenshot.png)
 
 ## The problem
 
@@ -37,7 +37,7 @@ One event can produce many articles with different headlines, details, and empha
   - Probabilities appear as “7 in 10” plus a likelihood word. They are estimates, never advice.
 - **Research board** (`/board`)
   - A team board moves companies and subjects through Watching, Researching, Affected and Prediction.
-  - Each item has notes, facts that must cite a Novum article, related open forecasts, the “Is it affected?” result and an append-only history that survives deletes.
+  - Each item has notes, facts that must cite an Evenfact article, related open forecasts, the “Is it affected?” result and an append-only history that survives deletes.
   - Owners and members can change the board; viewers and visitors can only read it.
 
 ## How it works

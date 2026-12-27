@@ -10,12 +10,12 @@ return [
     |--------------------------------------------------------------------------
     |
     | Public RSS/Atom feeds read by `php artisan novum:ingest`. Each feed has
-    | an outlet display name, the outlet's home page and the Novum category
+    | an outlet display name, the outlet's home page and the Evenfact category
     | its items fall back to when their own tags don't map to one.
     |
     */
 
-    'user_agent' => env('NOVUM_USER_AGENT', 'Novum/1.0 (news reader; +' . env('APP_URL', 'http://localhost') . ')'),
+    'user_agent' => env('NOVUM_USER_AGENT', 'Evenfact/1.0 (news reader; +' . env('APP_URL', 'http://localhost') . ')'),
 
     'timeout' => (int) env('NOVUM_FEED_TIMEOUT', 10),
 
@@ -56,7 +56,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Keywords found in an item's own <category> tags or in its link path,
-    | mapped to Novum category slugs. The first match wins.
+    | mapped to Evenfact category slugs. The first match wins.
     |
     */
 

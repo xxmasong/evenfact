@@ -11,7 +11,7 @@ interface HeaderUserMenuProps {
   /** Closes the menu after an item is chosen. */
   onDismiss: () => void;
   onLogout: () => void;
-  /** Not signed in to a Novum account (the site itself is already open). */
+  /** Not signed in to an Evenfact account (the site itself is already open). */
   guest: boolean;
   demo: boolean;
   visible: boolean;

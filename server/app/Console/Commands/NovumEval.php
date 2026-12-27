@@ -37,7 +37,7 @@ class NovumEval extends Command
                             {--controls : also check the judge on planted supported and unsupported claims}
                             {--fresh : ignore cached briefs and labels}';
 
-    protected $description = 'Score Novum briefs on the golden set: citations, support, agreement, disputes, latency and cost.';
+    protected $description = 'Score Evenfact briefs on the golden set: citations, support, agreement, disputes, latency and cost.';
 
     private array $judgeCache = [];
     private float $judgeNeurons = 0.0;

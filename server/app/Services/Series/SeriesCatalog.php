@@ -7,12 +7,12 @@ namespace App\Services\Series;
 | Series Catalog
 |--------------------------------------------------------------------------
 |
-| Every number series Novum tracks, where it comes from and how it is
+| Every number series Evenfact tracks, where it comes from and how it is
 | forecast. Only free, keyless sources. Fuel prices and the stock exchange
 | are left out on purpose: their public data is PDF-only or paid.
 |
 | method:   'provider' = show the source's own forecast (Open-Meteo),
-|           'auto'     = Novum's damped trend or seasonal-naive, whichever
+|           'auto'     = Evenfact's damped trend or seasonal-naive, whichever
 |                        had the smaller backtest error.
 | metric:   'mape' (percent) or 'mae' (in the series unit) for the typical
 |           error. MAE is used where values sit near zero (rain, inflation).

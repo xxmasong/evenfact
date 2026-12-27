@@ -1,10 +1,10 @@
-# Novum case study
+# Evenfact case study
 
 ## Context
 
-I built Novum because following one event often means comparing near-duplicate reports by hand. Headlines emphasize different details. Some outlets repeat the same fact, while others give different figures. I wanted a reader that preserved those differences instead of flattening them into an uncited summary.
+I built Evenfact because following one event often means comparing near-duplicate reports by hand. Headlines emphasize different details. Some outlets repeat the same fact, while others give different figures. I wanted a reader that preserved those differences instead of flattening them into an uncited summary.
 
-Novum reads public feeds, groups related articles, and presents each event as one story. Briefs, disputes, timelines, answers, and forecasts point back to their sources.
+Evenfact reads public feeds, groups related articles, and presents each event as one story. Briefs, disputes, timelines, answers, and forecasts point back to their sources.
 
 ## Goal
 
@@ -26,7 +26,7 @@ Structured output needed defensive parsing. The reusable `$ref` schema was not a
 
 The model could mistake equivalent wording for disagreement or treat “not mentioned” as another side. `BriefValidator` drops absence claims and normalizes number words, time units, and vague quantities before deciding whether sides differ. This reduced false disputes without hiding planted differences.
 
-Forecasts returned empty lists too often until the prompt included a worked example and narrowed when emptiness was valid. Date-only deadlines also conflicted with database timestamps. `ForecastValidator` converts a valid date to the end of that day, then checks the window. If a route is capped or fails validation, Novum falls back or publishes nothing.
+Forecasts returned empty lists too often until the prompt included a worked example and narrowed when emptiness was valid. Date-only deadlines also conflicted with database timestamps. `ForecastValidator` converts a valid date to the end of that day, then checks the window. If a route is capped or fails validation, Evenfact falls back or publishes nothing.
 
 ## Results
 

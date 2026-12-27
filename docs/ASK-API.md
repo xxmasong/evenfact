@@ -1,6 +1,6 @@
 # Ask the news
 
-A reader asks a question; Novum answers in a few sentences drawn only from its own articles of the last 72 hours, and every sentence cites the articles it comes from.
+A reader asks a question; Evenfact answers in a few sentences drawn only from its own articles of the last 72 hours, and every sentence cites the articles it comes from.
 
 ## Reader endpoint
 
@@ -33,7 +33,7 @@ Response, always 200 when the question is valid:
 - Every id in `cites` is the id of an entry in `sources`; the server drops any other cite, and any sentence left without one.
 - `sources` are ranked best first, at most 10, at most two per story, spread across outlets. The client numbers them from 1 in this order.
 - `note` is `null` with an answer. Otherwise `sentences` is empty and `note` is one of:
-  - `"Novum's recent articles don't cover that."`: nothing relevant was found, or the model found no answer in the sources.
+  - `"Evenfact's recent articles don't cover that."`: nothing relevant was found, or the model found no answer in the sources.
   - `"Answers are unavailable right now; here are the most relevant articles."`: the Worker is not configured, failed, or returned nothing valid. Not cached.
 
 ## Retrieval

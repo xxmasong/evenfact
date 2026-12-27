@@ -24,7 +24,7 @@ function AskAnswer({ sentences, sources, active, onCite }: AskAnswerProps) {
     <AnswerPanel aria-labelledby="ask-answer-h">
       <h2 id="ask-answer-h">Answer</h2>
       <small>
-        From {plural(outlets, 'outlet')} in Novum's last three days of news. Tap a number to see its source.
+        From {plural(outlets, 'outlet')} in Evenfact's last three days of news. Tap a number to see its source.
       </small>
       {sentences.map((s, i) => (
         <p key={i} style={{ animationDelay: `${i * 70}ms` }}>

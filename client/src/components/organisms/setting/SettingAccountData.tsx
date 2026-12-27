@@ -18,7 +18,7 @@ export default function SettingAccountData() {
     if (!response.ok) return setError('Your data could not be prepared. Please try again.');
     const link = document.createElement('a');
     link.href = URL.createObjectURL(await response.blob());
-    link.download = 'novum-my-data.json';
+    link.download = 'evenfact-my-data.json';
     link.click();
     URL.revokeObjectURL(link.href);
   };

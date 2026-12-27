@@ -30,7 +30,7 @@ class AskRetriever
 
     private const EXTRA_STOPWORDS = [
         'happened', 'happen', 'happening', 'happens', 'whats', 'what\'s', 'know', 'going', 'tell', 'explain',
-        'anything', 'something', 'thing', 'things', 'any', 'novum', 'articles', 'article', 'story', 'stories',
+        'anything', 'something', 'thing', 'things', 'any', 'novum', 'evenfact', 'articles', 'article', 'story', 'stories',
         'recent', 'recently', 'yesterday', 'tonight', 'morning', 'please', 'give', 'summary', 'summarize',
         'current', 'currently', 'situation', 'status', 'did', 'does', 'is', 'are', 'there', 'been',
     ];

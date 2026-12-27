@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/** A team research board (from the Dealflow merge). Novum runs one team board. */
+/** A team research board (from the Dealflow merge). Evenfact runs one team board. */
 class Board extends Model
 {
     public const TEAM = 'team';

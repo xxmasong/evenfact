@@ -19,7 +19,7 @@ class ForecastController extends Controller
     public const FORECASTS = 'forecasts';
     public const RECORD = 'record';
     public const SHOW = 'show';
-    public const DISCLAIMER = 'Forecasts are estimates, not financial advice. Novum does not recommend buying or selling anything.';
+    public const DISCLAIMER = 'Forecasts are estimates, not financial advice. Evenfact does not recommend buying or selling anything.';
 
     public function index(Request $request)
     {

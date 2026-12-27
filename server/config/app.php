@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Novum-Server'),
+    'name' => env('APP_NAME', 'Evenfact-Server'),
 
     /*
     |--------------------------------------------------------------------------

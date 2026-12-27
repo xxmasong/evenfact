@@ -63,6 +63,6 @@ class Presence
     {
         $first = explode('/', trim(strtok($path, '?') ?: '', '/'))[0];
 
-        return $first === '' ? 'Top stories' : (self::PAGES[$first] ?? 'Novum');
+        return $first === '' ? 'Top stories' : (self::PAGES[$first] ?? 'Evenfact');
     }
 }

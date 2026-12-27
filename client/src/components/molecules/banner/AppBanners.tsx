@@ -47,7 +47,7 @@ function AppBanners({ savedNote, onRetry, offerInstall = true }: AppBannersProps
       {online && offerInstall && canInstall && (
         <Banner className="install">
           <p>
-            <b>Install Novum</b>
+            <b>Install Evenfact</b>
             Open it from your home screen and keep today&rsquo;s stories for offline reading.
           </p>
           <BannerButton type="button" onClick={install}>

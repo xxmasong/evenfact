@@ -5,7 +5,7 @@ import media from '@/styles/media';
 
 function HeaderLogo() {
   return (
-    <HeaderLogoBlock to="/" aria-label="Novum, top stories">
+    <HeaderLogoBlock to="/" aria-label="Evenfact, top stories">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <rect width="32" height="32" rx="8" fill="currentColor" />
         <path
@@ -17,7 +17,7 @@ function HeaderLogo() {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="wordmark">Novum</span>
+      <span className="wordmark">Evenfact</span>
     </HeaderLogoBlock>
   );
 }

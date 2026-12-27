@@ -9,7 +9,7 @@ Readers don't want more news; they want to know what is likely to happen next, h
 - Investors and professionals: "is company X affected by this news?"
 
 ## User stories
-1. As a reader, I open Novum and see "What's coming": 3–5 forecast cards for today, each with a plain headline, a likelihood as a word and "N in 10", a range where it applies, the chance it won't happen, one action, and 2–3 sources.
+1. As a reader, I open Evenfact and see "What's coming": 3–5 forecast cards for today, each with a plain headline, a likelihood as a word and "N in 10", a range where it applies, the chance it won't happen, one action, and 2–3 sources.
 2. As a reader, I type a company, product or place ("Netflix", "rice", "Cebu") into "Is X affected?" and get the exposure (none, low, moderate, high), the reasons as a chain, and a source on every step.
 3. As a reader, I open "Track record" and see in plain words how often we were right ("Of our last 20 'likely' calls, 14 happened"), every miss, and how we compare with a coin flip and the base rate.
 4. As a reader, I follow a forecast area (prices, money, markets, weather, jobs and tech) and see only those cards first.

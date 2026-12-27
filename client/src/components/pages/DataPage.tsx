@@ -35,7 +35,7 @@ function DataPage() {
 
         {failed && !data && (
           <Notice role="alert">
-            <p>Novum could not be reached. Check the connection and try again.</p>
+            <p>Evenfact could not be reached. Check the connection and try again.</p>
             <button type="button" onClick={retry}>Try again</button>
           </Notice>
         )}

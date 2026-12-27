@@ -59,7 +59,7 @@ class ForecastApiTest extends TestCase
             ->assertJsonPath('data.forecasts.0.sources.0.id', $article->id)
             ->assertJsonPath('data.forecasts.0.sources.0.title', 'Rice prices edge higher')
             ->assertJsonPath('data.forecasts.0.sources.0.source_id', 'Example News')
-            ->assertJsonPath('data.disclaimer', 'Forecasts are estimates, not financial advice. Novum does not recommend buying or selling anything.');
+            ->assertJsonPath('data.disclaimer', 'Forecasts are estimates, not financial advice. Evenfact does not recommend buying or selling anything.');
     }
 
     public function test_show_returns_not_found_for_a_missing_forecast(): void

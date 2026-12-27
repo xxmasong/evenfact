@@ -1,7 +1,7 @@
 {
-  "name": "Novum",
-  "short_name": "Novum",
-  "description": "Every story, every side, with sources. Novum groups the same event from every outlet into one story.",
+  "name": "Evenfact",
+  "short_name": "Evenfact",
+  "description": "Every story, every side, with sources. Evenfact groups the same event from every outlet into one story.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

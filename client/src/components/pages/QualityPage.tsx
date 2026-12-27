@@ -119,7 +119,7 @@ function QualityPage() {
       <Wrap>
         <Head>
           <Eyebrow>Quality report</Eyebrow>
-          <h1>How Novum checks its briefs</h1>
+          <h1>How Evenfact checks its briefs</h1>
           <Lede>
             Every story brief is written by an AI model from the articles in that story, and every sentence has to cite them.
             We test that on a fixed set of real stories and publish the numbers here, including the ones that are not good yet.
@@ -132,7 +132,7 @@ function QualityPage() {
           <Section aria-labelledby="q-score">
             <h2 id="q-score">Before and after the last prompt change</h2>
             <p className="sub">
-              {after.stories} real stories with two or more outlets, saved from Novum on {data?.eval?.updatedAt?.slice(0, 10)}.
+              {after.stories} real stories with two or more outlets, saved from Evenfact on {data?.eval?.updatedAt?.slice(0, 10)}.
               “Before” is what production showed for the {before.stories} stories that had a model brief; “after” is the new prompt on all {after.stories}.
             </p>
             <Score>
@@ -234,7 +234,7 @@ function QualityPage() {
             <li>The model only sees headlines and short summaries, not full articles. A brief can be faithful to them and still miss what the full reporting says.</li>
             <li>The judge is a small AI model, not a person. It is right most of the time on our planted claims, not always, and it can be too generous with paraphrase.</li>
             <li>The test set is small (about 25 stories, only a handful with real disputes), from one day of news. One story more or less moves a rate by several points.</li>
-            <li>Supported means the cited outlets say it, not that it is true. If every outlet repeats the same mistake, Novum will too.</li>
+            <li>Supported means the cited outlets say it, not that it is true. If every outlet repeats the same mistake, Evenfact will too.</li>
             <li>Briefs with no AI available fall back to sentences copied from the articles; those are scored too but are not written text.</li>
           </Limits>
           <p className="sub">

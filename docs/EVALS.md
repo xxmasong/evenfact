@@ -1,6 +1,6 @@
 # Brief evals
 
-How Novum measures its AI story briefs, and the numbers from the last run (2026-12-24). The page `/quality` and `GET /api/news/quality` show the same numbers.
+How Evenfact measures its AI story briefs, and the numbers from the last run (2026-12-24). The page `/quality` and `GET /api/news/quality` show the same numbers.
 
 ## Summary
 

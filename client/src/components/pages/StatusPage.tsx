@@ -46,8 +46,8 @@ function StatusPage() {
         <Block>
           <Head>
             <div className="kick">Status</div>
-            <h1>Novum status</h1>
-            <p>How the news gets here: Novum reads public outlet feeds on a schedule and groups the articles into stories.</p>
+            <h1>Evenfact status</h1>
+            <p>How the news gets here: Evenfact reads public outlet feeds on a schedule and groups the articles into stories.</p>
           </Head>
 
           {!data && !loading && (

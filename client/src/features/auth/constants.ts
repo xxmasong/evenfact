@@ -6,7 +6,7 @@ export const AUTH_ROUTES = {
 } as const;
 
 export const AUTH_COPY = {
-  login: { title: 'Welcome back', body: 'Sign in to your Novum account.' },
+  login: { title: 'Welcome back', body: 'Sign in to your Evenfact account.' },
   signup: { title: 'Create your account', body: 'Save stories and keep your reading preferences in sync.' },
   forgot: { title: 'Reset your password', body: "Enter your email and we'll send you a reset link." },
   reset: { title: 'Choose a new password', body: 'Use a password you have not used for this account before.' },

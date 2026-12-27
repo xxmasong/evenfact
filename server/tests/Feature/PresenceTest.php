@@ -42,7 +42,7 @@ class PresenceTest extends TestCase
         $this->assertSame(['id', 'name', 'initial', 'color', 'page'], array_keys($others[0]));
         $seen = $this->beat($demo, 'visitor-aaaa', '/private words typed by someone')->json('data');
         $this->assertSame('Saved', $seen[0]['page']);
-        $this->assertSame('Novum', $this->beat($demo, 'visitor-bbbb')->json('data.0.page'));
+        $this->assertSame('Evenfact', $this->beat($demo, 'visitor-bbbb')->json('data.0.page'));
     }
 
     public function test_visitors_expire(): void

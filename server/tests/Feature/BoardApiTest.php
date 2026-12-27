@@ -204,7 +204,7 @@ class BoardApiTest extends TestCase
             ->assertJsonPath('errors.article_id.0', 'Every fact needs a source article.');
         $this->postJson("/api/news/board/items/{$iran->id}/facts", ['text' => 'Talks resumed.', 'article_id' => 999999])
             ->assertStatus(422)
-            ->assertJsonPath('errors.article_id.0', 'That source article is not in Novum.');
+            ->assertJsonPath('errors.article_id.0', 'That source article is not in Evenfact.');
         $this->postJson("/api/news/board/items/{$iran->id}/facts", ['text' => 'Talks resumed.', 'article_id' => 'abc'])
             ->assertStatus(422)
             ->assertJsonStructure(['message', 'errors' => ['article_id']]);
