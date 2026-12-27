@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/** Health of one configured feed, written by `novum:ingest`. */
+/** Health of one configured feed, written by `evenfact:ingest`. */
 class NewsFeedStatus extends Model
 {
     protected $table = 'news_feed_status';

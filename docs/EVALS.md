@@ -33,7 +33,7 @@ The prompt change did the agreement work on its own: in the after run the model 
 ## Method
 
 - **Golden set** (`server/evals/golden.json`): 25 real stories from the live database on 2026-12-24, every one covered by 2 to 8 outlets (94 articles). Each article keeps only its id, outlet, public RSS title and description, and publish time. Included: all 17 stories that had a current model brief, plus 8 more multi-source stories. Four stories were marked by hand as having different numbers across outlets: the Ukraine death toll (12 / 14 / 17 / 19), the Peru landslide toll (34 / 54), the US–China truce end date (July 2027 / January 2027) and the trapped Bolivian miners (34 / 36).
-- **Run:** `php artisan novum:eval --run=baseline --judge=model --controls` scores the stored production briefs. `php artisan novum:eval --run=generate --prompt=2 --judge=model --controls` asks the Worker again in eval mode (separate daily counter, never the live cap of 60) and passes the reply through the same `BriefValidator` production uses. Briefs and judge labels are cached in `server/evals/results/`, so re-scoring is free. Results: `server/evals/results/latest.json`.
+- **Run:** `php artisan evenfact:eval --run=baseline --judge=model --controls` scores the stored production briefs. `php artisan evenfact:eval --run=generate --prompt=2 --judge=model --controls` asks the Worker again in eval mode (separate daily counter, never the live cap of 60) and passes the reply through the same `BriefValidator` production uses. Briefs and judge labels are cached in `server/evals/results/`, so re-scoring is free. Results: `server/evals/results/latest.json`.
 - **Citation validity:** share of cite values that name an article of the story. "Raw" counts what the model wrote before the Worker's cleaning (reported in `meta.agreement.citesSeen/citesValid`; one cached brief from before that counter existed is left out).
 - **Support:** every brief sentence and shared fact is judged against only the articles it cites. Judge: `@cf/meta/llama-3.1-8b-instruct-fast` on the Worker's `/judge` route, temperature 0, JSON output `{missing, label}` with labels supported / partial / unsupported. Beside it, a lexical check (`LexicalJudge`: content-word and number overlap; supported at 75% coverage with every number present, partial at 45%). The two agree on 79% of claims in the after run.
 - **Judge check:** 24 planted claims with known answers: 12 article headlines citing their own article (should be supported) and 12 headlines from an unrelated story (should be unsupported). The model judge got 23 right; it called one headline unsupported against its own article. The lexical check got 24.
@@ -53,9 +53,9 @@ The prompt change did the agreement work on its own: in the after run the model 
 
 ```
 cd server
-php artisan novum:eval --run=baseline --judge=model --controls
-php artisan novum:eval --run=generate --prompt=2 --judge=model --controls   # cached; add --fresh to call the model again
-php artisan novum:eval --run=generate --prompt=1 --judge=model              # prompt 1 again, same conditions (about 2,600 neurons)
+php artisan evenfact:eval --run=baseline --judge=model --controls
+php artisan evenfact:eval --run=generate --prompt=2 --judge=model --controls   # cached; add --fresh to call the model again
+php artisan evenfact:eval --run=generate --prompt=1 --judge=model              # prompt 1 again, same conditions (about 2,600 neurons)
 ```
 
-`NOVUM_AI_URL` and `NOVUM_AI_SECRET` must point at the Worker. `--judge=lexical` runs with no model calls at all.
+`EVENFACT_AI_URL` and `EVENFACT_AI_SECRET` must point at the Worker. `--judge=lexical` runs with no model calls at all.

@@ -18,9 +18,9 @@ class StoriesApiTest extends TestCase
     {
         parent::setUp();
         $this->travelTo('2026-12-22 12:00:00');
-        config(['novum.feeds' => NovumIngestTest::FEEDS, 'novum.ai_url' => '', 'novum.ai_secret' => '']);
-        NovumIngestTest::fakeFeeds();
-        $this->artisan('novum:ingest')->assertSuccessful();
+        config(['evenfact.feeds' => EvenfactIngestTest::FEEDS, 'evenfact.ai_url' => '', 'evenfact.ai_secret' => '']);
+        EvenfactIngestTest::fakeFeeds();
+        $this->artisan('evenfact:ingest')->assertSuccessful();
     }
 
     public function test_the_list_matches_the_stories_api_shape(): void
@@ -77,7 +77,7 @@ class StoriesApiTest extends TestCase
             ->assertOk()
             ->assertJsonCount(0, 'data');
 
-        config(['novum.stories_per_page' => 3]);
+        config(['evenfact.stories_per_page' => 3]);
         $this->getJson('/api/news/stories?page=1')->assertJsonCount(3, 'data')->assertJsonPath('hasMore', true);
         $this->getJson('/api/news/stories?page=2')->assertJsonCount(1, 'data')->assertJsonPath('hasMore', false)->assertJsonPath('page', 2);
 

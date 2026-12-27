@@ -16,9 +16,9 @@ class QualityApiTest extends TestCase
     {
         parent::setUp();
         $this->travelTo('2026-12-24 12:00:00');
-        $this->dir = sys_get_temp_dir() . '/novum-eval-' . uniqid();
+        $this->dir = sys_get_temp_dir() . '/evenfact-eval-' . uniqid();
         mkdir($this->dir . '/results', 0777, true);
-        config(['novum.eval_dir' => $this->dir]);
+        config(['evenfact.eval_dir' => $this->dir]);
     }
 
     protected function tearDown(): void
@@ -41,7 +41,7 @@ class QualityApiTest extends TestCase
     public function test_it_returns_the_eval_summary_and_live_stats(): void
     {
         file_put_contents($this->dir . '/results/latest.json', json_encode([
-            'golden' => 'novum-golden-v1',
+            'golden' => 'evenfact-golden-v1',
             'updatedAt' => '2026-12-24T08:00:00Z',
             'runs' => [
                 'baseline' => ['ranAt' => '2026-12-24T08:00:00Z', 'config' => ['run' => 'baseline', 'prompt' => 1], 'summary' => ['stories' => 25], 'records' => [['id' => 'x']]],
@@ -58,7 +58,7 @@ class QualityApiTest extends TestCase
         $response = $this->getJson('/api/news/quality');
 
         $response->assertOk()
-            ->assertJsonPath('data.eval.golden', 'novum-golden-v1')
+            ->assertJsonPath('data.eval.golden', 'evenfact-golden-v1')
             ->assertJsonPath('data.eval.runs.0.label', 'baseline')
             ->assertJsonPath('data.eval.runs.1.config.prompt', 2)
             ->assertJsonMissingPath('data.eval.runs.0.records')

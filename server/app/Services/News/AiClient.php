@@ -11,8 +11,8 @@ use Throwable;
 | AI Client
 |--------------------------------------------------------------------------
 |
-| Sends a story's articles to the brief endpoint (NOVUM_AI_URL) with the
-| bearer secret (NOVUM_AI_SECRET) and returns the decoded JSON. The
+| Sends a story's articles to the brief endpoint (EVENFACT_AI_URL) with the
+| bearer secret (EVENFACT_AI_SECRET) and returns the decoded JSON. The
 | request and response contract is in docs/AI-ENDPOINT.md.
 |
 */
@@ -28,7 +28,7 @@ class AiClient
      */
     public function enabled()
     {
-        return !empty(config('novum.ai_url')) && !empty(config('novum.ai_secret'));
+        return !empty(config('evenfact.ai_url')) && !empty(config('evenfact.ai_secret'));
     }
 
     /**
@@ -46,25 +46,25 @@ class AiClient
         }
 
         try {
-            $response = Http::withToken(config('novum.ai_secret'))
-                ->withUserAgent(config('novum.user_agent'))
+            $response = Http::withToken(config('evenfact.ai_secret'))
+                ->withUserAgent(config('evenfact.user_agent'))
                 ->acceptJson()
                 ->asJson()
-                ->timeout(config('novum.ai_timeout', 45))
+                ->timeout(config('evenfact.ai_timeout', 45))
                 ->connectTimeout(10)
-                ->post(config('novum.ai_url'), [
+                ->post(config('evenfact.ai_url'), [
                     ...$extra,
                     'version' => self::VERSION,
                     'story' => $story,
                     'articles' => array_values($articles),
                 ]);
         } catch (Throwable $e) {
-            Log::warning('novum:brief request failed', ['story' => $story['id'] ?? null, 'error' => $e->getMessage()]);
+            Log::warning('evenfact:brief request failed', ['story' => $story['id'] ?? null, 'error' => $e->getMessage()]);
             return null;
         }
 
         if (!$response->successful()) {
-            Log::warning('novum:brief request failed', ['story' => $story['id'] ?? null, 'status' => $response->status()]);
+            Log::warning('evenfact:brief request failed', ['story' => $story['id'] ?? null, 'status' => $response->status()]);
             return null;
         }
 
@@ -83,13 +83,13 @@ class AiClient
         }
 
         try {
-            $response = Http::withToken(config('novum.ai_secret'))
-                ->withUserAgent(config('novum.user_agent'))
+            $response = Http::withToken(config('evenfact.ai_secret'))
+                ->withUserAgent(config('evenfact.user_agent'))
                 ->acceptJson()
                 ->asJson()
-                ->timeout(config('novum.ai_timeout', 45))
+                ->timeout(config('evenfact.ai_timeout', 45))
                 ->connectTimeout(10)
-                ->post(rtrim(config('novum.ai_url'), '/') . '/forecast', [
+                ->post(rtrim(config('evenfact.ai_url'), '/') . '/forecast', [
                     'story' => [
                         ...$story,
                         'articles' => array_values($articles),
@@ -97,12 +97,12 @@ class AiClient
                     'today' => $today,
                 ]);
         } catch (Throwable $e) {
-            Log::warning('novum:forecast request failed', ['story' => $story['id'] ?? null, 'error' => $e->getMessage()]);
+            Log::warning('evenfact:forecast request failed', ['story' => $story['id'] ?? null, 'error' => $e->getMessage()]);
             return null;
         }
 
         if (!$response->successful()) {
-            Log::warning('novum:forecast request failed', ['story' => $story['id'] ?? null, 'status' => $response->status()]);
+            Log::warning('evenfact:forecast request failed', ['story' => $story['id'] ?? null, 'status' => $response->status()]);
             return null;
         }
 
@@ -121,23 +121,23 @@ class AiClient
         }
 
         try {
-            $response = Http::withToken(config('novum.ai_secret'))
-                ->withUserAgent(config('novum.user_agent'))
+            $response = Http::withToken(config('evenfact.ai_secret'))
+                ->withUserAgent(config('evenfact.user_agent'))
                 ->acceptJson()
                 ->asJson()
-                ->timeout(config('novum.ai_timeout', 45))
+                ->timeout(config('evenfact.ai_timeout', 45))
                 ->connectTimeout(10)
-                ->post(rtrim(config('novum.ai_url'), '/') . '/resolve', [
+                ->post(rtrim(config('evenfact.ai_url'), '/') . '/resolve', [
                     'forecast' => $forecast,
                     'articles' => array_values($articles),
                 ]);
         } catch (Throwable $e) {
-            Log::warning('novum:resolve request failed', ['error' => $e->getMessage()]);
+            Log::warning('evenfact:resolve request failed', ['error' => $e->getMessage()]);
             return null;
         }
 
         if (!$response->successful()) {
-            Log::warning('novum:resolve request failed', ['status' => $response->status()]);
+            Log::warning('evenfact:resolve request failed', ['status' => $response->status()]);
             return null;
         }
 
@@ -158,13 +158,13 @@ class AiClient
         }
 
         try {
-            $response = Http::withToken(config('novum.ai_secret'))
-                ->withUserAgent(config('novum.user_agent'))
+            $response = Http::withToken(config('evenfact.ai_secret'))
+                ->withUserAgent(config('evenfact.user_agent'))
                 ->acceptJson()
                 ->asJson()
-                ->timeout(config('novum.ai_timeout', 45))
+                ->timeout(config('evenfact.ai_timeout', 45))
                 ->connectTimeout(10)
-                ->post(rtrim(config('novum.ai_url'), '/') . '/affected', [
+                ->post(rtrim(config('evenfact.ai_url'), '/') . '/affected', [
                     'subject' => $subject,
                     'articles' => array_values(array_map(fn ($article) => [
                         'id' => (string) $article['id'],
@@ -175,12 +175,12 @@ class AiClient
                     ], $articles)),
                 ]);
         } catch (Throwable $e) {
-            Log::warning('novum:affected request failed', ['error' => $e->getMessage()]);
+            Log::warning('evenfact:affected request failed', ['error' => $e->getMessage()]);
             return null;
         }
 
         if (!$response->successful()) {
-            Log::warning('novum:affected request failed', ['status' => $response->status()]);
+            Log::warning('evenfact:affected request failed', ['status' => $response->status()]);
             return null;
         }
 
@@ -203,15 +203,15 @@ class AiClient
         }
 
         try {
-            $response = Http::withToken(config('novum.ai_secret'))
-                ->withUserAgent(config('novum.user_agent'))
+            $response = Http::withToken(config('evenfact.ai_secret'))
+                ->withUserAgent(config('evenfact.user_agent'))
                 ->acceptJson()
                 ->asJson()
-                ->timeout(config('novum.ai_timeout', 45))
+                ->timeout(config('evenfact.ai_timeout', 45))
                 ->connectTimeout(10)
-                ->post(rtrim(config('novum.ai_url'), '/') . '/judge', ['items' => array_values($items)]);
+                ->post(rtrim(config('evenfact.ai_url'), '/') . '/judge', ['items' => array_values($items)]);
         } catch (Throwable $e) {
-            Log::warning('novum:judge request failed', ['error' => $e->getMessage()]);
+            Log::warning('evenfact:judge request failed', ['error' => $e->getMessage()]);
             return null;
         }
         if (!$response->successful()) {

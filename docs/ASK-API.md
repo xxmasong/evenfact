@@ -40,13 +40,13 @@ Response, always 200 when the question is valid:
 
 `App\Services\News\AskRetriever`. With SQLite and FTS5 (migration `2026_12_24_300001`, an external-content index `news_articles_fts` kept in step by triggers) articles are ranked with bm25, title weighted 3:1. Without FTS5 the same ranking runs as TF-IDF in PHP. An article must hold at least 60% of the question's word weight (idf), or 30% when its story's matching articles together hold 60%. Scores are scaled by that coverage, by how well the story title matches, by the story's outlet count and by age.
 
-## Worker endpoint (novum-ask)
+## Worker endpoint (evenfact-ask)
 
-Source: `workers/ask/worker.js`. Workers AI `@cf/meta/llama-3.3-70b-instruct-fp8-fast` with an inlined JSON schema, a KV daily cap of 100 calls (`novum-ask-usage`), bearer auth with `NOVUM_ASK_SECRET`.
+Source: `workers/ask/worker.js`. Workers AI `@cf/meta/llama-3.3-70b-instruct-fp8-fast` with an inlined JSON schema, a KV daily cap of 100 calls (`evenfact-ask-usage`), bearer auth with `EVENFACT_ASK_SECRET`.
 
 ```
-POST {NOVUM_ASK_URL}
-Authorization: Bearer {NOVUM_ASK_SECRET}
+POST {EVENFACT_ASK_URL}
+Authorization: Bearer {EVENFACT_ASK_SECRET}
 
 { "version": 1, "question": "…", "now": "2026-12-22T12:00:00Z",
   "articles": [{ "id": "231", "outlet": "BBC News", "title": "…", "description": "…", "publishedAt": "…" }] }
@@ -54,4 +54,4 @@ Authorization: Bearer {NOVUM_ASK_SECRET}
 
 Reply: `{ "answer": { "sentences": [{ "text", "cites": [id] }] }, "followups": [string], "meta": { "model", "ms" } }`. An empty `sentences` list means the articles do not answer the question. Errors: 401 bad token, 400 bad request, 503 daily cap, 502 model failed.
 
-Server env: `NOVUM_ASK_URL`, `NOVUM_ASK_SECRET` (optional: `NOVUM_ASK_TIMEOUT`=30, `NOVUM_ASK_WINDOW_HOURS`=72, `NOVUM_ASK_MAX_ARTICLES`=10, `NOVUM_ASK_CACHE_MINUTES`=15).
+Server env: `EVENFACT_ASK_URL`, `EVENFACT_ASK_SECRET` (optional: `EVENFACT_ASK_TIMEOUT`=30, `EVENFACT_ASK_WINDOW_HOURS`=72, `EVENFACT_ASK_MAX_ARTICLES`=10, `EVENFACT_ASK_CACHE_MINUTES`=15).

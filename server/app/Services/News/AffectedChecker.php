@@ -32,7 +32,7 @@ class AffectedChecker
 
     public static function cacheKey(string $subject): string
     {
-        return 'novum:affected:' . sha1(mb_strtolower($subject));
+        return 'evenfact:affected:' . sha1(mb_strtolower($subject));
     }
 
     /** The last cached result for a subject, without reading articles or calling the model. */

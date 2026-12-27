@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Tests\Support\SeriesFixtures;
 use Tests\TestCase;
 
-class NovumSeriesTest extends TestCase
+class EvenfactSeriesTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -80,7 +80,7 @@ class NovumSeriesTest extends TestCase
     {
         SeriesFixtures::fake(self::TODAY);
 
-        $this->artisan('novum:series')
+        $this->artisan('evenfact:series')
             ->expectsOutputToContain('Series: 7 checked, 0 failed')
             ->assertSuccessful();
 
@@ -102,7 +102,7 @@ class NovumSeriesTest extends TestCase
     public function test_running_twice_is_idempotent_and_refreshes_recent_values(): void
     {
         SeriesFixtures::fake(self::TODAY);
-        $this->artisan('novum:series')->assertSuccessful();
+        $this->artisan('evenfact:series')->assertSuccessful();
         $points = SeriesPoint::count();
         $forecasts = SeriesForecast::count();
         $usd = Series::where('key', 'usd_php')->first();
@@ -112,7 +112,7 @@ class NovumSeriesTest extends TestCase
         $latest->update(['value' => 999]);
         $old->update(['value' => 1]);
 
-        $this->artisan('novum:series')->assertSuccessful();
+        $this->artisan('evenfact:series')->assertSuccessful();
 
         $this->assertSame($points, SeriesPoint::count());
         $this->assertSame($forecasts, SeriesForecast::count());
@@ -129,7 +129,7 @@ class NovumSeriesTest extends TestCase
         Log::spy();
         SeriesFixtures::fake(self::TODAY, ['api.frankfurter.dev']);
 
-        $this->artisan('novum:series')
+        $this->artisan('evenfact:series')
             ->expectsOutputToContain('usd_php: HTTP 503')
             ->expectsOutputToContain('Series: 7 checked, 2 failed')
             ->assertSuccessful();
@@ -139,7 +139,7 @@ class NovumSeriesTest extends TestCase
         $this->assertStringContainsString('HTTP 503', Series::where('key', 'usd_php')->value('last_error'));
         $this->assertSame(730, $this->points('davao_temp_max'));
         $this->assertSame(20, $this->points('ph_inflation'));
-        Log::shouldHaveReceived('warning')->withArgs(fn ($message) => $message === 'novum:series fetch failed')->twice();
+        Log::shouldHaveReceived('warning')->withArgs(fn ($message) => $message === 'evenfact:series fetch failed')->twice();
     }
 
     public function test_malformed_responses_count_as_failures(): void
@@ -149,7 +149,7 @@ class NovumSeriesTest extends TestCase
             '*' => Http::response('Service Unavailable', 503),
         ]);
 
-        $this->artisan('novum:series', ['--only' => ['ph_inflation']])
+        $this->artisan('evenfact:series', ['--only' => ['ph_inflation']])
             ->expectsOutputToContain('Series: 1 checked, 1 failed')
             ->assertSuccessful();
 

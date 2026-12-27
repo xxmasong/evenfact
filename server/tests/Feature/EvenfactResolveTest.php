@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Http;
 use Mockery\MockInterface;
 use Tests\TestCase;
 
-class NovumResolveTest extends TestCase
+class EvenfactResolveTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -22,8 +22,8 @@ class NovumResolveTest extends TestCase
         parent::setUp();
         $this->travelTo('2026-12-24 12:00:00');
         config([
-            'novum.ai_url' => self::BASE_URL,
-            'novum.ai_secret' => 'test-secret',
+            'evenfact.ai_url' => self::BASE_URL,
+            'evenfact.ai_secret' => 'test-secret',
         ]);
     }
 
@@ -91,7 +91,7 @@ class NovumResolveTest extends TestCase
             ]),
         ]);
 
-        $this->artisan('novum:resolve')
+        $this->artisan('evenfact:resolve')
             ->expectsOutput("forecast {$forecast->id}: yes")
             ->assertSuccessful();
 
@@ -115,7 +115,7 @@ class NovumResolveTest extends TestCase
             ]),
         ]);
 
-        $this->artisan('novum:resolve')
+        $this->artisan('evenfact:resolve')
             ->expectsOutput("forecast {$forecast->id}: open")
             ->assertSuccessful();
 
@@ -138,7 +138,7 @@ class NovumResolveTest extends TestCase
             ]),
         ]);
 
-        $this->artisan('novum:resolve')
+        $this->artisan('evenfact:resolve')
             ->expectsOutput("forecast {$forecast->id}: unresolvable")
             ->assertSuccessful();
 
@@ -153,7 +153,7 @@ class NovumResolveTest extends TestCase
         $forecast = $this->forecast('2026-12-25 12:00:00');
         Http::fake();
 
-        $this->artisan('novum:resolve')->assertSuccessful();
+        $this->artisan('evenfact:resolve')->assertSuccessful();
 
         $forecast->refresh();
         $this->assertSame('open', $forecast->status);
@@ -176,7 +176,7 @@ class NovumResolveTest extends TestCase
         $ledger = app(Ledger::class);
         $before = $ledger->fingerprintDay('2026-12-20')->sha256;
 
-        $this->artisan('novum:resolve')->assertSuccessful();
+        $this->artisan('evenfact:resolve')->assertSuccessful();
 
         $after = $ledger->fingerprintDay('2026-12-20')->sha256;
         $this->assertSame($before, $after);

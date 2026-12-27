@@ -12,10 +12,10 @@ const SHOWN = 3;
 
 /** A random id for this browser tab's visit; nothing about the person. */
 const visitorId = () => {
-  let id = sessionStorage.getItem('novum_visitor');
+  let id = sessionStorage.getItem('evenfact_visitor');
   if (!id) {
     id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
-    sessionStorage.setItem('novum_visitor', id);
+    sessionStorage.setItem('evenfact_visitor', id);
   }
   return id;
 };

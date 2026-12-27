@@ -5,9 +5,9 @@ namespace App\Console\Commands;
 use App\Services\Forecasts\Ledger;
 use Illuminate\Console\Command;
 
-class NovumLedger extends Command
+class EvenfactLedger extends Command
 {
-    protected $signature = 'novum:ledger {--day=}';
+    protected $signature = 'evenfact:ledger {--day=}';
 
     protected $description = 'Fingerprint one UTC day of forecasts.';
 

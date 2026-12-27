@@ -20,9 +20,9 @@ class StoryBriefTest extends TestCase
         parent::setUp();
         $this->travelTo('2026-12-22 12:00:00');
         config([
-            'novum.feeds' => NovumIngestTest::FEEDS,
-            'novum.ai_url' => self::AI_URL,
-            'novum.ai_secret' => 'test-secret',
+            'evenfact.feeds' => EvenfactIngestTest::FEEDS,
+            'evenfact.ai_url' => self::AI_URL,
+            'evenfact.ai_secret' => 'test-secret',
         ]);
     }
 
@@ -55,9 +55,9 @@ class StoryBriefTest extends TestCase
 
     public function test_a_valid_model_brief_is_stored_without_uncited_sentences(): void
     {
-        NovumIngestTest::fakeFeeds([self::AI_URL => self::modelResponse()]);
+        EvenfactIngestTest::fakeFeeds([self::AI_URL => self::modelResponse()]);
 
-        $this->artisan('novum:ingest')
+        $this->artisan('evenfact:ingest')
             ->expectsOutputToContain('Briefs: 1 model, 0 extractive')
             ->assertSuccessful();
 
@@ -82,9 +82,9 @@ class StoryBriefTest extends TestCase
 
     public function test_briefs_are_cached_until_the_story_articles_change(): void
     {
-        NovumIngestTest::fakeFeeds([self::AI_URL => self::modelResponse()]);
-        $this->artisan('novum:ingest')->assertSuccessful();
-        $this->artisan('novum:ingest')
+        EvenfactIngestTest::fakeFeeds([self::AI_URL => self::modelResponse()]);
+        $this->artisan('evenfact:ingest')->assertSuccessful();
+        $this->artisan('evenfact:ingest')
             ->expectsOutputToContain('Briefs: 0 model, 0 extractive')
             ->assertSuccessful();
 
@@ -103,7 +103,7 @@ class StoryBriefTest extends TestCase
             NewsArticle::CATEGORY => 'world',
             NewsArticle::PUBLISHED_AT => now()->subMinutes(30),
         ]);
-        $this->artisan('novum:ingest --no-fetch')
+        $this->artisan('evenfact:ingest --no-fetch')
             ->expectsOutputToContain('Briefs: 1 model')
             ->assertSuccessful();
 
@@ -115,8 +115,8 @@ class StoryBriefTest extends TestCase
 
     public function test_a_failed_or_invalid_call_falls_back_to_an_extractive_brief(): void
     {
-        NovumIngestTest::fakeFeeds([self::AI_URL => Http::response(['brief' => ['sentences' => [['text' => 'Invented.', 'cites' => ['nope']]]]])]);
-        $this->artisan('novum:ingest')
+        EvenfactIngestTest::fakeFeeds([self::AI_URL => Http::response(['brief' => ['sentences' => [['text' => 'Invented.', 'cites' => ['nope']]]]])]);
+        $this->artisan('evenfact:ingest')
             ->expectsOutputToContain('Briefs: 0 model, 1 extractive')
             ->assertSuccessful();
         $this->assertSame('extractive', $this->quakeStory()->brief_method);
@@ -124,15 +124,15 @@ class StoryBriefTest extends TestCase
 
         NewsStory::query()->update([NewsStory::BRIEF_HASH => null]);
         Http::fake([self::AI_URL => Http::response('Bad gateway', 502), '*' => Http::response('', 304)]);
-        $this->artisan('novum:ingest')->expectsOutputToContain('1 extractive')->assertSuccessful();
+        $this->artisan('evenfact:ingest')->expectsOutputToContain('1 extractive')->assertSuccessful();
         $this->assertSame('extractive', $this->quakeStory()->brief['method']);
     }
 
     public function test_the_per_run_cap_limits_model_calls(): void
     {
-        NovumIngestTest::fakeFeeds([self::AI_URL => self::modelResponse()]);
+        EvenfactIngestTest::fakeFeeds([self::AI_URL => self::modelResponse()]);
 
-        $this->artisan('novum:ingest --briefs=0')
+        $this->artisan('evenfact:ingest --briefs=0')
             ->expectsOutputToContain('Briefs: 0 model, 1 extractive')
             ->assertSuccessful();
 

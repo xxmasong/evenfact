@@ -436,7 +436,7 @@ export default {
     if (request.method !== 'POST') return json({ error: 'method' }, 405);
     const auth = request.headers.get('authorization') ?? '';
     const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-    if (!env.NOVUM_AI_SECRET || !(await sameSecret(token, env.NOVUM_AI_SECRET))) return json({ error: 'unauthorized' }, 401);
+    if (!env.EVENFACT_AI_SECRET || !(await sameSecret(token, env.EVENFACT_AI_SECRET))) return json({ error: 'unauthorized' }, 401);
 
     let req;
     try { req = await request.json(); } catch { return json({ error: 'bad json' }, 400); }

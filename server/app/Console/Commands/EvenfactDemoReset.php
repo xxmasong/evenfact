@@ -6,9 +6,9 @@ use App\Services\Demo\DemoAccount;
 use App\Services\Demo\DemoMaintenance;
 use Illuminate\Console\Command;
 
-class NovumDemoReset extends Command
+class EvenfactDemoReset extends Command
 {
-    protected $signature = 'novum:demo-reset {--window}';
+    protected $signature = 'evenfact:demo-reset {--window}';
     protected $description = 'Restore the shared Evenfact demo account';
 
     public function handle(DemoAccount $demo): int

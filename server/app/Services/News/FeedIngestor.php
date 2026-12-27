@@ -34,7 +34,7 @@ class FeedIngestor
     public function ingest(?callable $report = null)
     {
         $summary = ['feeds' => 0, 'failed' => 0, 'stored' => 0, 'pruned' => 0];
-        foreach (config('novum.feeds', []) as $feed) {
+        foreach (config('evenfact.feeds', []) as $feed) {
             $summary['feeds']++;
             $error = null;
             $stored = 0;
@@ -75,8 +75,8 @@ class FeedIngestor
     public function store(array $feed, array $items, ?Carbon $now = null)
     {
         $now = ($now ?? now())->copy()->utc();
-        $cutoff = $now->copy()->subDays(config('novum.retention_days', 3));
-        $items = array_slice($items, 0, max(1, (int) config('novum.max_items_per_feed', 60)));
+        $cutoff = $now->copy()->subDays(config('evenfact.retention_days', 3));
+        $items = array_slice($items, 0, max(1, (int) config('evenfact.max_items_per_feed', 60)));
 
         $rows = [];
         foreach ($items as $item) {
@@ -130,7 +130,7 @@ class FeedIngestor
      */
     public function prune(?Carbon $now = null)
     {
-        $cutoff = ($now ?? now())->copy()->utc()->subDays(config('novum.retention_days', 3));
+        $cutoff = ($now ?? now())->copy()->utc()->subDays(config('evenfact.retention_days', 3));
 
         return NewsArticle::where(NewsArticle::PUBLISHED_AT, '<', $cutoff)->delete();
     }
@@ -146,7 +146,7 @@ class FeedIngestor
     public function mapCategory(array $categories, string $link, string $fallback)
     {
         $known = array_merge(Category::CATEGORIES, Category::CATEGORIES_EXT);
-        $keywords = config('novum.category_keywords', []);
+        $keywords = config('evenfact.category_keywords', []);
 
         $terms = [];
         foreach ($categories as $category) {

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\News;
 
-use App\Console\Commands\NovumIngest;
+use App\Console\Commands\EvenfactIngest;
 use App\Http\Controllers\Controller;
 use App\Http\Props\Routes\NewsRouteProps as NewsProps;
 use App\Http\Requests\News\StoryRequest;
@@ -20,7 +20,7 @@ class StoryController extends Controller
     public function stories(StoryRequest $request)
     {
         [$validData] = $request->validated();
-        $perPage = max(1, (int) config('novum.stories_per_page', 20));
+        $perPage = max(1, (int) config('evenfact.stories_per_page', 20));
         $page = $validData[NewsProps::PAGE];
 
         $query = NewsStory::query();
@@ -68,7 +68,7 @@ class StoryController extends Controller
 
     private function updatedAt()
     {
-        $lastRun = Cache::get(NovumIngest::LAST_RUN);
+        $lastRun = Cache::get(EvenfactIngest::LAST_RUN);
         if (!empty($lastRun)) {
             return $lastRun;
         }

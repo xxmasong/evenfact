@@ -4,7 +4,7 @@
 
 import type { Follow, SavedStory } from '@/lib/reader';
 
-const databaseName = () => localStorage.getItem('novum_demo') === '1' ? 'novum-reader-demo' : 'novum-reader';
+const databaseName = () => localStorage.getItem('evenfact_demo') === '1' ? 'evenfact-reader-demo' : 'evenfact-reader';
 const VERSION = 1;
 const FOLLOWS = 'follows';
 const SAVED = 'saved';

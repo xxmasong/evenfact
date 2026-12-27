@@ -6,7 +6,7 @@ import { openDemo } from '@/features/auth/api/authApi';
 import { themedPalette } from '@/styles/themes';
 
 /** Ticked for this browser session only. */
-const AGREED = 'novum_demo_terms';
+const AGREED = 'evenfact_demo_terms';
 
 export default function DemoPage() {
   const [agreed, setAgreed] = useState(() => sessionStorage.getItem(AGREED) === '1');

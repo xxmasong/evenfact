@@ -16,7 +16,7 @@ class AffectedApiTest extends TestCase
 {
     use RefreshDatabase, AskFixtures;
 
-    private const BASE_URL = 'https://novum-brief.test';
+    private const BASE_URL = 'https://evenfact-brief.test';
 
     protected function setUp(): void
     {
@@ -24,7 +24,7 @@ class AffectedApiTest extends TestCase
         $this->travelTo('2026-12-22 12:00:00');
         Cache::flush();
         $this->seedAskCorpus();
-        config(['novum.ai_url' => self::BASE_URL, 'novum.ai_secret' => 'test-secret']);
+        config(['evenfact.ai_url' => self::BASE_URL, 'evenfact.ai_secret' => 'test-secret']);
     }
 
     private function top(string $q): string

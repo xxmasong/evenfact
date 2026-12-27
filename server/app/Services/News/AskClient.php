@@ -11,8 +11,8 @@ use Throwable;
 | Ask Client
 |--------------------------------------------------------------------------
 |
-| Sends a question and its retrieved articles to the novum-ask Worker
-| (NOVUM_ASK_URL) with the bearer secret (NOVUM_ASK_SECRET). Returns the
+| Sends a question and its retrieved articles to the evenfact-ask Worker
+| (EVENFACT_ASK_URL) with the bearer secret (EVENFACT_ASK_SECRET). Returns the
 | decoded JSON, or null on any failure. Contract: docs/ASK-API.md.
 |
 */
@@ -23,7 +23,7 @@ class AskClient
 
     public function enabled()
     {
-        return !empty(config('novum_ask.url')) && !empty(config('novum_ask.secret'));
+        return !empty(config('evenfact_ask.url')) && !empty(config('evenfact_ask.secret'));
     }
 
     /**
@@ -38,13 +38,13 @@ class AskClient
         }
 
         try {
-            $response = Http::withToken(config('novum_ask.secret'))
-                ->withUserAgent(config('novum.user_agent'))
+            $response = Http::withToken(config('evenfact_ask.secret'))
+                ->withUserAgent(config('evenfact.user_agent'))
                 ->acceptJson()
                 ->asJson()
-                ->timeout(config('novum_ask.timeout', 30))
+                ->timeout(config('evenfact_ask.timeout', 30))
                 ->connectTimeout(10)
-                ->post(config('novum_ask.url'), [
+                ->post(config('evenfact_ask.url'), [
                     'version' => self::VERSION,
                     'question' => $question,
                     'now' => now()->utc()->toIso8601ZuluString(),
@@ -57,12 +57,12 @@ class AskClient
                     ], $articles)),
                 ]);
         } catch (Throwable $e) {
-            Log::warning('novum:ask request failed', ['error' => $e->getMessage()]);
+            Log::warning('evenfact:ask request failed', ['error' => $e->getMessage()]);
             return null;
         }
 
         if (!$response->successful()) {
-            Log::warning('novum:ask request failed', ['status' => $response->status()]);
+            Log::warning('evenfact:ask request failed', ['status' => $response->status()]);
             return null;
         }
 

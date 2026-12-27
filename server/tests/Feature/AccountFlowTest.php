@@ -92,7 +92,7 @@ class AccountFlowTest extends TestCase
         $demo->forceFill(['name' => 'Changed'])->save();
         UserFollow::where('user_id', $demo->id)->delete();
 
-        $this->artisan('novum:demo-reset')->assertSuccessful();
+        $this->artisan('evenfact:demo-reset')->assertSuccessful();
         $this->assertSame('Demo Reader', $demo->fresh()->name);
         $this->assertSame(6, UserFollow::where('user_id', $demo->id)->count());
         $this->assertDatabaseCount('user_saved_stories', 6);

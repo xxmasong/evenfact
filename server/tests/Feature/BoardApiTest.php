@@ -37,7 +37,7 @@ class BoardApiTest extends TestCase
         parent::setUp();
         $this->travelTo('2026-12-22 12:00:00');
         Cache::flush();
-        config(['novum.ai_url' => '', 'novum.ai_secret' => '']);
+        config(['evenfact.ai_url' => '', 'evenfact.ai_secret' => '']);
         $this->articles = $this->seedAskCorpus();
         $this->board = Board::team();
         $user = fn (string $name) => User::create(['name' => $name, 'email' => strtolower($name) . '@example.com', 'password' => bcrypt('Secret1!')]);
@@ -316,8 +316,8 @@ class BoardApiTest extends TestCase
             ->assertJsonPath('data.item.affected.disclaimer', AffectedChecker::DISCLAIMER);
 
         // A result cached by POST /api/news/affected shows on the card without a new model call.
-        $base = 'https://novum-brief.test';
-        config(['novum.ai_url' => $base, 'novum.ai_secret' => 'test-secret']);
+        $base = 'https://evenfact-brief.test';
+        config(['evenfact.ai_url' => $base, 'evenfact.ai_secret' => 'test-secret']);
         Http::fake([$base . '/affected' => Http::response(['level' => 'none', 'summary' => 'No stated effect.', 'steps' => [], 'watch' => ''])]);
         $this->app['auth']->forgetGuards();
         $this->postJson('/api/news/affected', ['q' => 'Iran'])->assertOk()->assertJsonPath('data.level', 'none');

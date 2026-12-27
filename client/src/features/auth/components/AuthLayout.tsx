@@ -5,7 +5,7 @@ import '../styles.css';
 export const AuthLayout = ({ children }: { children: React.ReactNode }) => (
   <main className="auth-page">
     <section className="auth-main">
-      <Link className="auth-brand" to="/" aria-label="Evenfact home"><span>N</span>Evenfact</Link>
+      <Link className="auth-brand" to="/" aria-label="Evenfact home"><span>E</span>Evenfact</Link>
       <div className="auth-content">{children}</div>
       <small>© 2026 Evenfact</small>
     </section>

@@ -8,9 +8,9 @@ use App\Services\News\AskRetriever;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 
-class NovumResolve extends Command
+class EvenfactResolve extends Command
 {
-    protected $signature = 'novum:resolve {--limit=20}';
+    protected $signature = 'evenfact:resolve {--limit=20}';
 
     protected $description = 'Settle forecasts whose deadlines have passed.';
 

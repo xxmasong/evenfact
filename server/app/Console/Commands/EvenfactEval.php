@@ -11,7 +11,7 @@ use Illuminate\Console\Command;
 
 /*
 |--------------------------------------------------------------------------
-| novum:eval
+| evenfact:eval
 |--------------------------------------------------------------------------
 |
 | Scores briefs on the golden set (evals/golden.json) and writes the
@@ -26,9 +26,9 @@ use Illuminate\Console\Command;
 |
 */
 
-class NovumEval extends Command
+class EvenfactEval extends Command
 {
-    protected $signature = 'novum:eval
+    protected $signature = 'evenfact:eval
                             {--run=baseline : baseline (stored production briefs) or generate (call the endpoint)}
                             {--prompt=2 : prompt version for --run=generate}
                             {--judge=model : model (endpoint /judge, plus the lexical check), lexical or none}
@@ -45,7 +45,7 @@ class NovumEval extends Command
 
     public function handle(AiClient $client, BriefValidator $validator, ExtractiveBriefer $extractive, LexicalJudge $lexical)
     {
-        $dir = config('novum.eval_dir', base_path('evals'));
+        $dir = config('evenfact.eval_dir', base_path('evals'));
         $golden = json_decode((string) @file_get_contents($dir . '/golden.json'), true);
         if (!is_array($golden['stories'] ?? null)) {
             $this->error("No golden set at {$dir}/golden.json.");
@@ -65,7 +65,7 @@ class NovumEval extends Command
             return self::FAILURE;
         }
         if (($run === 'generate' || $judgeMode === 'model') && !$client->enabled()) {
-            $this->error('NOVUM_AI_URL and NOVUM_AI_SECRET must be set for this run.');
+            $this->error('EVENFACT_AI_URL and EVENFACT_AI_SECRET must be set for this run.');
             return self::FAILURE;
         }
 

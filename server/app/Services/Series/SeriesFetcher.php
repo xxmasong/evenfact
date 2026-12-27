@@ -194,7 +194,7 @@ class SeriesFetcher
 
     private function get(string $url, array $query): array
     {
-        $response = Http::withUserAgent(config('novum.user_agent'))
+        $response = Http::withUserAgent(config('evenfact.user_agent'))
             ->acceptJson()
             ->timeout(30)
             ->connectTimeout(10)

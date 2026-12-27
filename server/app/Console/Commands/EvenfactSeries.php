@@ -9,9 +9,9 @@ use App\Services\Series\SeriesUpdater;
 use Illuminate\Console\Command;
 use Throwable;
 
-class NovumSeries extends Command
+class EvenfactSeries extends Command
 {
-    protected $signature = 'novum:series {--only=* : Series keys to update (default: all)}';
+    protected $signature = 'evenfact:series {--only=* : Series keys to update (default: all)}';
 
     protected $description = 'Fetch the local data series (peso rates, weather, inflation) and upsert them.';
 

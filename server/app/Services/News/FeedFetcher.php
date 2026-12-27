@@ -20,7 +20,7 @@ use Throwable;
 
 class FeedFetcher
 {
-    private const CACHE_PREFIX = 'novum:feed:';
+    private const CACHE_PREFIX = 'evenfact:feed:';
 
     private ?float $lastRequestAt = null;
 
@@ -45,14 +45,14 @@ class FeedFetcher
         }
 
         try {
-            $response = Http::withUserAgent(config('novum.user_agent'))
+            $response = Http::withUserAgent(config('evenfact.user_agent'))
                 ->withHeaders($headers)
-                ->timeout(config('novum.timeout', 10))
-                ->connectTimeout(config('novum.connect_timeout', 5))
+                ->timeout(config('evenfact.timeout', 10))
+                ->connectTimeout(config('evenfact.connect_timeout', 5))
                 ->get($url);
         } catch (Throwable $e) {
             $error = $e->getMessage();
-            Log::warning('novum:ingest feed failed', ['url' => $url, 'error' => $error]);
+            Log::warning('evenfact:ingest feed failed', ['url' => $url, 'error' => $error]);
             return null;
         } finally {
             $this->lastRequestAt = microtime(true);
@@ -63,7 +63,7 @@ class FeedFetcher
         }
         if (!$response->successful()) {
             $error = 'HTTP ' . $response->status();
-            Log::warning('novum:ingest feed failed', ['url' => $url, 'error' => $error]);
+            Log::warning('evenfact:ingest feed failed', ['url' => $url, 'error' => $error]);
             return null;
         }
 
@@ -88,7 +88,7 @@ class FeedFetcher
 
     private function pause()
     {
-        $pause = max(0, (int) config('novum.pause_ms', 500)) / 1000;
+        $pause = max(0, (int) config('evenfact.pause_ms', 500)) / 1000;
         if ($this->lastRequestAt !== null && $pause > 0) {
             $wait = $pause - (microtime(true) - $this->lastRequestAt);
             if ($wait > 0) {

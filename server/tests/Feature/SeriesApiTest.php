@@ -20,7 +20,7 @@ class SeriesApiTest extends TestCase
     private function load(): void
     {
         SeriesFixtures::fake('2026-12-24');
-        $this->artisan('novum:series')->assertSuccessful();
+        $this->artisan('evenfact:series')->assertSuccessful();
     }
 
     public function test_before_any_fetch_every_series_says_no_data_yet(): void
@@ -63,7 +63,7 @@ class SeriesApiTest extends TestCase
         $this->assertStringStartsWith('Estimates, not financial advice.', $response->json('data.disclaimer'));
     }
 
-    public function test_detail_returns_a_novum_forecast_with_band_and_backtest_error(): void
+    public function test_detail_returns_a_evenfact_forecast_with_band_and_backtest_error(): void
     {
         $this->load();
 

@@ -38,7 +38,7 @@ class AskController extends Controller
     {
         $t0 = microtime(true);
         $question = $request->question();
-        $key = 'novum:ask:v1:' . sha1(self::normalize($question));
+        $key = 'evenfact:ask:v1:' . sha1(self::normalize($question));
 
         $cached = Cache::get($key);
         if (is_array($cached)) {
@@ -49,8 +49,8 @@ class AskController extends Controller
 
         $sources = $this->retriever->retrieve(
             $question,
-            (int) config('novum_ask.max_articles', 10),
-            (int) config('novum_ask.window_hours', 72),
+            (int) config('evenfact_ask.max_articles', 10),
+            (int) config('evenfact_ask.window_hours', 72),
         );
 
         if (!$sources) {
@@ -85,7 +85,7 @@ class AskController extends Controller
             'meta' => ['ms' => $this->ms($t0), 'model' => $model, 'cached' => false],
         ];
         if ($cache) {
-            Cache::put($key, $body, now()->addMinutes(max(1, (int) config('novum_ask.cache_minutes', 15))));
+            Cache::put($key, $body, now()->addMinutes(max(1, (int) config('evenfact_ask.cache_minutes', 15))));
         }
 
         return response()->json($body, Response::HTTP_OK);

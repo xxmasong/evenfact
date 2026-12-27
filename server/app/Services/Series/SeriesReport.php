@@ -53,10 +53,10 @@ class SeriesReport
         $forecast = null;
         if ($series && count($points) > 0) {
             $latest = end($points);
-            $cacheKey = "novum:series:{$key}:" . $latest->date . ':' . count($points) . ':' . optional($series->fetched_at)->timestamp;
+            $cacheKey = "evenfact:series:{$key}:" . $latest->date . ':' . count($points) . ':' . optional($series->fetched_at)->timestamp;
             $forecast = Cache::remember($cacheKey, now()->addDay(), fn () => $definition['method'] === 'provider'
                 ? $this->providerForecast($series, $definition, $latest->date)
-                : $this->novumForecast($series, $definition, $latest->date));
+                : $this->evenfactForecast($series, $definition, $latest->date));
         }
 
         return [
@@ -107,7 +107,7 @@ class SeriesReport
         return $query->get(['date', 'value'])->reverse()->values()->all();
     }
 
-    private function novumForecast(Series $series, array $definition, string $latestDate): ?array
+    private function evenfactForecast(Series $series, array $definition, string $latestDate): ?array
     {
         // The full stored history feeds the fit; the chart only shows the recent part.
         $values = SeriesPoint::where('series_id', $series->id)->orderBy('date')->pluck('value')->map(fn ($v) => (float) $v)->all();

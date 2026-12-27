@@ -122,7 +122,7 @@ class AuthenticationController extends Controller
         $valid = $request->validate(['email' => ['required', 'string', 'email:rfc', 'max:190']]);
         $message = 'If an account exists for that email, a reset link is on its way.';
 
-        if (!config('novum.mail_enabled')) {
+        if (!config('evenfact.mail_enabled')) {
             // TODO: enable broker mail once production outgoing mail is configured.
             return response()->json([
                 'sent' => false,

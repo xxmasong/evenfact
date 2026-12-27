@@ -10,7 +10,7 @@ use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
-class NovumIngestTest extends TestCase
+class EvenfactIngestTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -26,7 +26,7 @@ class NovumIngestTest extends TestCase
     {
         parent::setUp();
         $this->travelTo('2026-12-22 12:00:00');
-        config(['novum.feeds' => self::FEEDS, 'novum.ai_url' => '', 'novum.ai_secret' => '']);
+        config(['evenfact.feeds' => self::FEEDS, 'evenfact.ai_url' => '', 'evenfact.ai_secret' => '']);
     }
 
     public static function fakeFeeds(array $extra = [])
@@ -44,7 +44,7 @@ class NovumIngestTest extends TestCase
     {
         self::fakeFeeds();
 
-        $this->artisan('novum:ingest')
+        $this->artisan('evenfact:ingest')
             ->expectsOutputToContain('Feeds: 5 read, 2 failed, 6 new articles')
             ->assertSuccessful();
 
@@ -64,10 +64,10 @@ class NovumIngestTest extends TestCase
     public function test_a_second_run_adds_no_duplicates_and_keeps_story_ids(): void
     {
         self::fakeFeeds();
-        $this->artisan('novum:ingest')->assertSuccessful();
+        $this->artisan('evenfact:ingest')->assertSuccessful();
         $stories = NewsArticle::orderBy('id')->pluck(NewsArticle::STORY_ID, NewsArticle::LINK_HASH)->all();
 
-        $this->artisan('novum:ingest')
+        $this->artisan('evenfact:ingest')
             ->expectsOutputToContain('0 new articles')
             ->assertSuccessful();
 
@@ -78,7 +78,7 @@ class NovumIngestTest extends TestCase
     public function test_it_groups_the_same_event_and_writes_an_extractive_brief(): void
     {
         self::fakeFeeds();
-        $this->artisan('novum:ingest')->assertSuccessful();
+        $this->artisan('evenfact:ingest')->assertSuccessful();
 
         $quake = NewsArticle::where(NewsArticle::TITLE, 'like', '%Chile%')->get();
         $this->assertCount(3, $quake);
@@ -104,11 +104,11 @@ class NovumIngestTest extends TestCase
     public function test_articles_older_than_the_retention_window_are_pruned(): void
     {
         self::fakeFeeds();
-        $this->artisan('novum:ingest')->assertSuccessful();
+        $this->artisan('evenfact:ingest')->assertSuccessful();
 
         $this->travelTo('2026-12-25 10:00:00');
         Http::fake(['*' => Http::response('', 304)]);
-        $this->artisan('novum:ingest')->assertSuccessful();
+        $this->artisan('evenfact:ingest')->assertSuccessful();
 
         $this->assertSame(1, NewsArticle::count());
         $this->assertSame('Fixture RDF', NewsArticle::first()->outlet);

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Cache;
 
 class DemoMaintenance
 {
-    public const KEY = 'novum_demo_maintenance';
+    public const KEY = 'evenfact_demo_maintenance';
 
     public static function state(): array
     {

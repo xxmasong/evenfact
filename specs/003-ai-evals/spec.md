@@ -6,7 +6,7 @@
 3. As a reader, I want facts that several outlets agree on to be shown as shared, so the agreement panel is useful.
 
 ## Acceptance criteria
-- `php artisan novum:eval` scores a golden set of about 25 real multi-source stories (public RSS title + description only) and writes `server/evals/results/latest.json`.
+- `php artisan evenfact:eval` scores a golden set of about 25 real multi-source stories (public RSS title + description only) and writes `server/evals/results/latest.json`.
 - Per run it reports: citation validity, support rate (judge + lexical check), shared-fact rate, dispute capture and false alarms, latency p50/p95, model share (70b / fallback / extractive) and neurons per brief.
 - The judge is checked on planted claims with known answers; its accuracy is reported.
 - A before (production prompt 1) and after (prompt 2 + cleaning) comparison is in `docs/EVALS.md` with real numbers.

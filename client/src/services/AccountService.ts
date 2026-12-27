@@ -30,7 +30,7 @@ export const current = async () => {
   } catch (e: any) {
     if (e.response?.status === 401) {
       clearBearerToken();
-      localStorage.removeItem('novum_demo');
+      localStorage.removeItem('evenfact_demo');
     }
   }
 

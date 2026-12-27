@@ -14,7 +14,7 @@ class AskApiTest extends TestCase
 {
     use RefreshDatabase, AskFixtures;
 
-    private const URL = 'https://novum-ask.test/';
+    private const URL = 'https://evenfact-ask.test/';
     private array $ids;
 
     protected function setUp(): void
@@ -22,7 +22,7 @@ class AskApiTest extends TestCase
         parent::setUp();
         $this->travelTo('2026-12-22 12:00:00');
         $this->ids = $this->seedAskCorpus();
-        config(['novum_ask.url' => self::URL, 'novum_ask.secret' => 'test-secret']);
+        config(['evenfact_ask.url' => self::URL, 'evenfact_ask.secret' => 'test-secret']);
     }
 
     /** The id of the best article the retriever finds for a question. */
@@ -105,7 +105,7 @@ class AskApiTest extends TestCase
 
     public function test_without_the_worker_it_returns_the_sources_with_a_note(): void
     {
-        config(['novum_ask.url' => '', 'novum_ask.secret' => '']);
+        config(['evenfact_ask.url' => '', 'evenfact_ask.secret' => '']);
         Http::fake();
 
         $response = $this->postJson('/api/news/ask', ['q' => 'Iran talks'])
@@ -144,7 +144,7 @@ class AskApiTest extends TestCase
 
     public function test_it_is_rate_limited_per_ip(): void
     {
-        config(['novum_ask.url' => '', 'novum_ask.secret' => '']);
+        config(['evenfact_ask.url' => '', 'evenfact_ask.secret' => '']);
         foreach (range(1, 5) as $i) {
             $this->postJson('/api/news/ask', ['q' => "Iran talks $i"])->assertOk();
         }

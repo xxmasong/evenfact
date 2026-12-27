@@ -10,7 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
-class NovumForecastTest extends TestCase
+class EvenfactForecastTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -21,8 +21,8 @@ class NovumForecastTest extends TestCase
         parent::setUp();
         $this->travelTo('2026-12-24 12:00:00');
         config([
-            'novum.ai_url' => self::BASE_URL,
-            'novum.ai_secret' => 'test-secret',
+            'evenfact.ai_url' => self::BASE_URL,
+            'evenfact.ai_secret' => 'test-secret',
         ]);
     }
 
@@ -97,7 +97,7 @@ class NovumForecastTest extends TestCase
         $ids = NewsStory::sourceArticles($articles)->pluck('id')->map(fn ($id) => (string) $id)->all();
         $this->fakeForecasts($ids);
 
-        $this->artisan('novum:forecast')
+        $this->artisan('evenfact:forecast')
             ->expectsOutput('story 100: 1 saved, 2 dropped')
             ->assertSuccessful();
 
@@ -113,8 +113,8 @@ class NovumForecastTest extends TestCase
         $ids = NewsStory::sourceArticles($articles)->pluck('id')->map(fn ($id) => (string) $id)->all();
         $this->fakeForecasts($ids);
 
-        $this->artisan('novum:forecast')->assertSuccessful();
-        $this->artisan('novum:forecast')->assertSuccessful();
+        $this->artisan('evenfact:forecast')->assertSuccessful();
+        $this->artisan('evenfact:forecast')->assertSuccessful();
 
         $this->assertSame(1, Forecast::count());
         Http::assertSentCount(1);
@@ -122,9 +122,9 @@ class NovumForecastTest extends TestCase
 
     public function test_it_stops_when_forecasts_are_off(): void
     {
-        config(['novum.ai_url' => '']);
+        config(['evenfact.ai_url' => '']);
 
-        $this->artisan('novum:forecast')
+        $this->artisan('evenfact:forecast')
             ->expectsOutput('Forecasts are off')
             ->assertSuccessful();
     }

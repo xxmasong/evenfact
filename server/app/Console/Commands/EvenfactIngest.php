@@ -9,16 +9,16 @@ use App\Services\News\StoryBuilder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 
-class NovumIngest extends Command
+class EvenfactIngest extends Command
 {
-    public const LAST_RUN = 'novum:ingested_at';
+    public const LAST_RUN = 'evenfact:ingested_at';
 
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'novum:ingest
+    protected $signature = 'evenfact:ingest
                             {--no-fetch : Regroup stored articles without reading the feeds}
                             {--no-briefs : Skip brief generation}
                             {--briefs= : Most model calls in this run}';
@@ -38,7 +38,7 @@ class NovumIngest extends Command
     public function handle(FeedIngestor $ingestor, StoryBuilder $builder, BriefGenerator $briefs)
     {
         if (!$this->option('no-fetch')) {
-            $feeds = collect(config('novum.feeds', []))->keyBy('url');
+            $feeds = collect(config('evenfact.feeds', []))->keyBy('url');
             $summary = $ingestor->ingest(function (string $url, int $stored, ?string $error) use ($feeds) {
                 NewsFeedStatus::record($feeds->get($url, ['url' => $url]), $stored, $error);
                 if ($error !== null) {

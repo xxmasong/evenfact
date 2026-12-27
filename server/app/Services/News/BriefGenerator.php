@@ -33,12 +33,12 @@ class BriefGenerator
      */
     public function generate(?int $limit = null)
     {
-        $limit = $limit ?? (int) config('novum.brief_max_per_run', 15);
+        $limit = $limit ?? (int) config('evenfact.brief_max_per_run', 15);
         $summary = ['model' => 0, 'extractive' => 0, 'failed' => 0];
         $calls = 0;
         $useModel = $this->client->enabled();
 
-        $stories = NewsStory::where(NewsStory::SOURCE_COUNT, '>=', max(2, (int) config('novum.brief_min_sources', 2)))
+        $stories = NewsStory::where(NewsStory::SOURCE_COUNT, '>=', max(2, (int) config('evenfact.brief_min_sources', 2)))
             ->orderByDesc(NewsStory::SOURCE_COUNT)
             ->orderByDesc(NewsStory::LATEST_AT)
             ->with('articles')
@@ -80,7 +80,7 @@ class BriefGenerator
     public function refresh(NewsStory $story, bool $tryModel)
     {
         $articles = NewsStory::sourceArticles($story->articles)
-            ->take(max(2, (int) config('novum.brief_max_articles', 12)))
+            ->take(max(2, (int) config('evenfact.brief_max_articles', 12)))
             ->sortBy(fn ($article) => [$article->published_at->getTimestamp(), $article->id])
             ->values();
         $hash = $story->articles_hash;

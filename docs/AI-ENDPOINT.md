@@ -1,14 +1,14 @@
 # Brief endpoint
 
-The Laravel server (`php artisan novum:ingest`) sends each story with two or more outlets to one HTTP endpoint and stores the brief it returns. This page is the contract for that endpoint, so it can be built as a Cloudflare Worker or any other service.
+The Laravel server (`php artisan evenfact:ingest`) sends each story with two or more outlets to one HTTP endpoint and stores the brief it returns. This page is the contract for that endpoint, so it can be built as a Cloudflare Worker or any other service.
 
-When `NOVUM_AI_URL` or `NOVUM_AI_SECRET` is not set, or a call fails, or the reply does not validate, the server writes an extractive brief instead (sentences copied from the article descriptions, `method: "extractive"`). The site works without the endpoint.
+When `EVENFACT_AI_URL` or `EVENFACT_AI_SECRET` is not set, or a call fails, or the reply does not validate, the server writes an extractive brief instead (sentences copied from the article descriptions, `method: "extractive"`). The site works without the endpoint.
 
 ## Request
 
 ```
-POST {NOVUM_AI_URL}
-Authorization: Bearer {NOVUM_AI_SECRET}
+POST {EVENFACT_AI_URL}
+Authorization: Bearer {EVENFACT_AI_SECRET}
 Content-Type: application/json
 Accept: application/json
 ```
@@ -30,9 +30,9 @@ Accept: application/json
 }
 ```
 
-- `articles` holds the newest article of each outlet, oldest first, at most 12 (`NOVUM_BRIEF_MAX_ARTICLES`).
+- `articles` holds the newest article of each outlet, oldest first, at most 12 (`EVENFACT_BRIEF_MAX_ARTICLES`).
 - `description` is plain text, at most about 1,000 characters, and may be `null`.
-- The endpoint must reject requests whose bearer token does not match its secret (401) and should answer within 45 seconds (`NOVUM_AI_TIMEOUT`).
+- The endpoint must reject requests whose bearer token does not match its secret (401) and should answer within 45 seconds (`EVENFACT_AI_TIMEOUT`).
 
 ## Response
 
@@ -82,7 +82,7 @@ Any other status, a body that is not JSON, or a brief with no valid sentence cou
 - `brief.method` is always set to `"model"` by the server.
 - If no brief sentence survives, the whole reply is discarded and the extractive brief is used.
 
-Briefs are cached per story with a fingerprint of the articles sent, so the endpoint is called again only when the story's articles change. At most `NOVUM_BRIEF_MAX_PER_RUN` (default 15) calls are made per ingestion run.
+Briefs are cached per story with a fingerprint of the articles sent, so the endpoint is called again only when the story's articles change. At most `EVENFACT_BRIEF_MAX_PER_RUN` (default 15) calls are made per ingestion run.
 
 ## JSON schema
 
@@ -91,7 +91,7 @@ Use this as the structured-output schema for the model call (JSON Schema draft 2
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "NovumStoryBrief",
+  "title": "EvenfactStoryBrief",
   "type": "object",
   "additionalProperties": false,
   "required": ["title", "brief", "agreement", "framing", "timeline"],
@@ -224,7 +224,7 @@ Write the brief for this story as JSON.
 
 ## Eval mode and the judge (Evenfact's Worker)
 
-These are extensions of the Cloudflare Worker in `workers/brief/`, used by `php artisan novum:eval` ([EVALS.md](EVALS.md)). The production server does not send them.
+These are extensions of the Cloudflare Worker in `workers/brief/`, used by `php artisan evenfact:eval` ([EVALS.md](EVALS.md)). The production server does not send them.
 
 - Request fields `"eval": true` and `"prompt": 1 | 2` (default 2). Eval requests count against a separate daily counter (150), never the live cap of 60. Prompt 1 is the original prompt, kept so before/after runs can be repeated; it also skips the shared/partial re-bucketing.
 - Every reply has `meta`: `{ model, ms, prompt, attempts, usage: { promptTokens, completionTokens, neurons }, agreement: { citesSeen, citesValid, moved, modelShared, promoted } }`. `neurons` is estimated from token counts and the Workers AI price list. `citesSeen/citesValid` count cite values the model wrote before cleaning.

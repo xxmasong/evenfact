@@ -30,7 +30,7 @@ export type ReaderValue = {
 
 export const ReaderContext = createContext<ReaderValue | null>(null);
 
-const IMAGE_CACHE = 'novum-saved-images';
+const IMAGE_CACHE = 'evenfact-saved-images';
 
 const storyImages = (story: Story) =>
   Array.from(new Set([story.image, ...story.articles.slice(0, 4).map((a) => a.image)].filter(Boolean) as string[]));

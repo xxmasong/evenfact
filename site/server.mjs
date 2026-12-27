@@ -66,8 +66,8 @@ function forwardHeaders(req) {
   return headers;
 }
 
-const HEAD = '<meta name="novum-app" content="1"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/site/maintenance.css">';
-const BODY = '<div class="novum-maintenance-host" role="status" aria-live="polite"></div><script src="/site/maintenance.js" defer></script><script src="/site/register-sw.js" defer></script>';
+const HEAD = '<meta name="evenfact-app" content="1"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/site/maintenance.css">';
+const BODY = '<div class="evenfact-maintenance-host" role="status" aria-live="polite"></div><script src="/site/maintenance.js" defer></script><script src="/site/register-sw.js" defer></script>';
 
 function proxy(req, res) {
   const upstream = httpRequest({

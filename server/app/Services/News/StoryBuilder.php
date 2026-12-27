@@ -27,8 +27,8 @@ class StoryBuilder
     public function build()
     {
         $clusterer = new StoryClusterer(
-            (float) config('novum.cluster_threshold', 0.3),
-            (int) config('novum.cluster_window_hours', 36) * 3600,
+            (float) config('evenfact.cluster_threshold', 0.3),
+            (int) config('evenfact.cluster_window_hours', 36) * 3600,
         );
 
         $articles = NewsArticle::orderBy(NewsArticle::PUBLISHED_AT)->orderBy('id')->get();

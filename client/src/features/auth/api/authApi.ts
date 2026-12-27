@@ -18,19 +18,19 @@ export const authenticate = async (
 ) => {
   const response = await post(`/api/auth/${mode}`, body);
   setBearerToken(response.data.data.access_token[0]);
-  localStorage.removeItem('novum_demo');
+  localStorage.removeItem('evenfact_demo');
 };
 
 export const exchangeFirebaseToken = async (idToken: string) => {
   const response = await post('/api/auth/firebase', { id_token: idToken });
   setBearerToken(response.data.data.access_token[0]);
-  localStorage.removeItem('novum_demo');
+  localStorage.removeItem('evenfact_demo');
 };
 
 export const openDemo = async () => {
   const response = await post('/api/auth/demo');
   setBearerToken(response.data.data.access_token[0]);
-  localStorage.setItem('novum_demo', '1');
+  localStorage.setItem('evenfact_demo', '1');
 };
 
 export const forgotPassword = async (email: string) =>

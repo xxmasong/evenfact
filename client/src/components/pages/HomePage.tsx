@@ -21,7 +21,7 @@ import storage from '@/utils/storage';
 import { themedPalette } from '@/styles/themes';
 
 type FeedChoice = 'top' | 'following';
-const FEED_KEY = 'novum:home-feed';
+const FEED_KEY = 'evenfact:home-feed';
 
 function HomeFeed({ stories, loading, onRetry, reasons }: {
   stories: StoryView[];

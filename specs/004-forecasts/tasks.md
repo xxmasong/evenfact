@@ -4,8 +4,8 @@
 - [x] Migration + models: forecasts, forecast_sources, ledger_days
 - [x] ForecastValidator (rules above) + unit tests
 - [x] Worker route /forecast with inlined json_schema + cleaning (same approach as /brief)
-- [x] novum:forecast command + feature test with Http::fake
-- [x] novum:resolve command + Brier scoring + feature test
+- [x] evenfact:forecast command + feature test with Http::fake
+- [x] evenfact:resolve command + Brier scoring + feature test
 - [x] Daily ledger fingerprint (SHA-256 over the day's rows in id order) + test
 - [x] API endpoints + feature tests
 - [x] Client: What's coming strip, forecast page, track record page (/awwwards, impeccable)
@@ -18,7 +18,7 @@
 
 ## Phase 4: Philippine data
 - [x] Tables `series`, `series_points` (observations only, unique per series and date) and `series_forecasts` (Open-Meteo's own forecasts, kept apart from the observations)
-- [x] `novum:series`: fetches and upserts every series, idempotent, logs a failed source and carries on; daily at 16:30 UTC (00:30 Manila), after the ECB publishes
+- [x] `evenfact:series`: fetches and upserts every series, idempotent, logs a failed source and carries on; daily at 16:30 UTC (00:30 Manila), after the ECB publishes
 - [x] Sources (free, keyless): Frankfurter (ECB reference rates) for USD/PHP and EUR/PHP, about 2 years of working days; Open-Meteo archive, forecast and previous-runs APIs for daily high temperature and rainfall in Manila, Cebu and Davao; World Bank FP.CPI.TOTL.ZG for yearly Philippine inflation
 - [x] Forecasts in plain PHP: damped trend or seasonal-naive, whichever had the smaller one-step error in a rolling backtest; 80% band from the 10th and 90th percentiles of backtest errors at each horizon; typical error = MAPE over the last 30 points (daily) or MAE where values sit near zero (rain, inflation); weather shows Open-Meteo's own forecast, scored against observed values
 - [x] API: GET /api/news/series, GET /api/news/series/{key}

@@ -138,11 +138,11 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-The seed builds the demo research board from articles already in the database. On a fresh database, run `php artisan novum:ingest` and then `php artisan db:seed --class=BoardDemoSeeder`.
+The seed builds the demo research board from articles already in the database. On a fresh database, run `php artisan evenfact:ingest` and then `php artisan db:seed --class=BoardDemoSeeder`.
 
-To fill the data page once (about two years of history; the scheduler keeps it current daily), run `php artisan novum:series`. Until it has run, each series shows "No data yet".
+To fill the data page once (about two years of history; the scheduler keeps it current daily), run `php artisan evenfact:series`. Until it has run, each series shows "No data yet".
 
-Set `APP_URL`, `DB_CONNECTION`, and `DB_DATABASE`. Model-backed briefs are optional. To enable them, set `NOVUM_AI_URL`, `NOVUM_AI_SECRET`, and `NOVUM_AI_TIMEOUT`. Ask also uses `NOVUM_ASK_URL` and `NOVUM_ASK_SECRET`. Never commit either environment file.
+Set `APP_URL`, `DB_CONNECTION`, and `DB_DATABASE`. Model-backed briefs are optional. To enable them, set `EVENFACT_AI_URL`, `EVENFACT_AI_SECRET`, and `EVENFACT_AI_TIMEOUT`. Ask also uses `EVENFACT_ASK_URL` and `EVENFACT_ASK_SECRET`. Never commit either environment file.
 
 Start the client in another terminal:
 

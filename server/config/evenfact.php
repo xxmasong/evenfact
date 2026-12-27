@@ -9,23 +9,23 @@ return [
     | Feed Ingestion
     |--------------------------------------------------------------------------
     |
-    | Public RSS/Atom feeds read by `php artisan novum:ingest`. Each feed has
+    | Public RSS/Atom feeds read by `php artisan evenfact:ingest`. Each feed has
     | an outlet display name, the outlet's home page and the Evenfact category
     | its items fall back to when their own tags don't map to one.
     |
     */
 
-    'user_agent' => env('NOVUM_USER_AGENT', 'Evenfact/1.0 (news reader; +' . env('APP_URL', 'http://localhost') . ')'),
+    'user_agent' => env('EVENFACT_USER_AGENT', 'Evenfact/1.0 (news reader; +' . env('APP_URL', 'http://localhost') . ')'),
 
-    'timeout' => (int) env('NOVUM_FEED_TIMEOUT', 10),
+    'timeout' => (int) env('EVENFACT_FEED_TIMEOUT', 10),
 
-    'connect_timeout' => (int) env('NOVUM_FEED_CONNECT_TIMEOUT', 5),
+    'connect_timeout' => (int) env('EVENFACT_FEED_CONNECT_TIMEOUT', 5),
 
-    'pause_ms' => (int) env('NOVUM_FEED_PAUSE_MS', 500),
+    'pause_ms' => (int) env('EVENFACT_FEED_PAUSE_MS', 500),
 
-    'retention_days' => (int) env('NOVUM_RETENTION_DAYS', 3),
+    'retention_days' => (int) env('EVENFACT_RETENTION_DAYS', 3),
 
-    'max_items_per_feed' => (int) env('NOVUM_MAX_ITEMS_PER_FEED', 60),
+    'max_items_per_feed' => (int) env('EVENFACT_MAX_ITEMS_PER_FEED', 60),
 
     'feeds' => [
         ['outlet' => 'BBC News', 'outlet_url' => 'https://www.bbc.com/news', 'category' => 'world', 'url' => 'https://feeds.bbci.co.uk/news/world/rss.xml'],
@@ -83,11 +83,11 @@ return [
     |
     */
 
-    'cluster_threshold' => (float) env('NOVUM_CLUSTER_THRESHOLD', 0.3),
+    'cluster_threshold' => (float) env('EVENFACT_CLUSTER_THRESHOLD', 0.3),
 
-    'cluster_window_hours' => (int) env('NOVUM_CLUSTER_WINDOW_HOURS', 36),
+    'cluster_window_hours' => (int) env('EVENFACT_CLUSTER_WINDOW_HOURS', 36),
 
-    'stories_per_page' => (int) env('NOVUM_STORIES_PER_PAGE', 20),
+    'stories_per_page' => (int) env('EVENFACT_STORIES_PER_PAGE', 20),
 
     /*
     |--------------------------------------------------------------------------
@@ -95,33 +95,33 @@ return [
     |--------------------------------------------------------------------------
     |
     | Briefs are generated during ingestion for stories with at least
-    | `brief_min_sources` outlets. With NOVUM_AI_URL set, up to
+    | `brief_min_sources` outlets. With EVENFACT_AI_URL set, up to
     | `brief_max_per_run` stories are sent to the endpoint per run; any
     | other story, or a failed call, gets an extractive brief instead.
     |
     */
 
-    'ai_url' => env('NOVUM_AI_URL', ''),
+    'ai_url' => env('EVENFACT_AI_URL', ''),
 
-    'ai_secret' => env('NOVUM_AI_SECRET', ''),
+    'ai_secret' => env('EVENFACT_AI_SECRET', ''),
 
-    'ai_timeout' => (int) env('NOVUM_AI_TIMEOUT', 45),
+    'ai_timeout' => (int) env('EVENFACT_AI_TIMEOUT', 45),
 
-    'brief_min_sources' => (int) env('NOVUM_BRIEF_MIN_SOURCES', 2),
+    'brief_min_sources' => (int) env('EVENFACT_BRIEF_MIN_SOURCES', 2),
 
-    'brief_max_per_run' => (int) env('NOVUM_BRIEF_MAX_PER_RUN', 15),
+    'brief_max_per_run' => (int) env('EVENFACT_BRIEF_MAX_PER_RUN', 15),
 
-    'brief_max_articles' => (int) env('NOVUM_BRIEF_MAX_ARTICLES', 12),
+    'brief_max_articles' => (int) env('EVENFACT_BRIEF_MAX_ARTICLES', 12),
 
     /*
     |--------------------------------------------------------------------------
     | Evals
     |--------------------------------------------------------------------------
     |
-    | `php artisan novum:eval` reads the golden set from this folder and
+    | `php artisan evenfact:eval` reads the golden set from this folder and
     | writes results/latest.json, which GET /api/news/quality serves.
     |
     */
 
-    'eval_dir' => env('NOVUM_EVAL_DIR', base_path('evals')),
+    'eval_dir' => env('EVENFACT_EVAL_DIR', base_path('evals')),
 ];

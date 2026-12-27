@@ -10,9 +10,9 @@ use App\Services\News\AiClient;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
-class NovumForecast extends Command
+class EvenfactForecast extends Command
 {
-    protected $signature = 'novum:forecast {--limit=6}';
+    protected $signature = 'evenfact:forecast {--limit=6}';
 
     protected $description = 'Create checkable forecasts for recent stories.';
 

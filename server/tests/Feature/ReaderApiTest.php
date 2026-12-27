@@ -20,9 +20,9 @@ class ReaderApiTest extends TestCase
     {
         parent::setUp();
         $this->travelTo('2026-12-22 12:00:00');
-        config(['novum.feeds' => NovumIngestTest::FEEDS, 'novum.ai_url' => '', 'novum.ai_secret' => '']);
-        NovumIngestTest::fakeFeeds();
-        $this->artisan('novum:ingest')->assertSuccessful();
+        config(['evenfact.feeds' => EvenfactIngestTest::FEEDS, 'evenfact.ai_url' => '', 'evenfact.ai_secret' => '']);
+        EvenfactIngestTest::fakeFeeds();
+        $this->artisan('evenfact:ingest')->assertSuccessful();
         $this->user = User::create(['name' => 'Reader', 'email' => 'reader@example.com', 'password' => bcrypt('Secret1!')]);
     }
 

@@ -4,7 +4,7 @@
 // be read; hashed build files are served from cache.
 const CACHE = 'evenfact-site-v6';
 const APP = 'evenfact-app-v3';
-const IMAGES = 'novum-saved-images'; // filled by the app when a story is saved
+const IMAGES = 'evenfact-saved-images'; // filled by the app when a story is saved
 const KEEP = [CACHE, APP, IMAGES];
 const SHELL = ['/offline.html', '/site/theme.js', '/site/icon.svg'];
 const APP_SHELL = '/__app-shell';
@@ -12,7 +12,7 @@ const NOT_APP = ['/logout', '/browse', '/healthz', '/offline.html'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(
-  caches.keys().then((keys) => Promise.all(keys.filter((k) => !KEEP.includes(k) && k.startsWith('novum-')).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+  caches.keys().then((keys) => Promise.all(keys.filter((k) => !KEEP.includes(k) && k.startsWith('evenfact-')).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 
 const put = (name, key, res) => caches.open(name).then((c) => c.put(key, res));
 
@@ -21,7 +21,7 @@ const put = (name, key, res) => caches.open(name).then((c) => c.put(key, res));
 const keepAppPage = (res) => {
   if (!res.ok || res.redirected || !/text\/html/.test(res.headers.get('content-type') || '')) return;
   res.clone().text().then((html) => {
-    if (html.includes('name="novum-app"')) put(APP, APP_SHELL, new Response(html, { headers: { 'content-type': 'text/html' } }));
+    if (html.includes('name="evenfact-app"')) put(APP, APP_SHELL, new Response(html, { headers: { 'content-type': 'text/html' } }));
   }).catch(() => undefined);
 };
 

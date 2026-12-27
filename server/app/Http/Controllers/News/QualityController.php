@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 |--------------------------------------------------------------------------
 |
 | GET /api/news/quality: the latest offline eval (evals/results/latest.json,
-| written by `php artisan novum:eval`) plus live stats from the database.
+| written by `php artisan evenfact:eval`) plus live stats from the database.
 | The shape is in docs/STORIES-API.md.
 |
 */
@@ -24,7 +24,7 @@ class QualityController extends Controller
     use Responser;
 
     public const QUALITY = 'quality';
-    public const CACHE_KEY = 'novum:quality';
+    public const CACHE_KEY = 'evenfact:quality';
 
     public function quality()
     {
@@ -38,7 +38,7 @@ class QualityController extends Controller
 
     private function evalSummary()
     {
-        $file = config('novum.eval_dir', base_path('evals')) . '/results/latest.json';
+        $file = config('evenfact.eval_dir', base_path('evals')) . '/results/latest.json';
         $results = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
         if (!is_array($results) || !is_array($results['runs'] ?? null)) {
             return null;

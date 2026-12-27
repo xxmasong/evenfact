@@ -66,7 +66,7 @@ The latest offline eval and live brief stats, for the `/quality` page. Cached fo
 
 ```ts
 type QualityResponse = { data: {
-  eval: null | {                       // null until `php artisan novum:eval` has written server/evals/results/latest.json
+  eval: null | {                       // null until `php artisan evenfact:eval` has written server/evals/results/latest.json
     golden: string;                    // golden set name
     updatedAt: string;
     runs: { label: string; ranAt: string; config: { run: "baseline" | "generate"; prompt: number; judge: string; stories: number };

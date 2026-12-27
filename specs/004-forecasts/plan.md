@@ -4,8 +4,8 @@ Stack stays as it is: Laravel 10 + SQLite (server), React 18 + Vite + styled-com
 
 ## Phase 1: the ledger and the cards (no new data sources)
 - Tables: `forecasts` (id, area, question, rule, deadline_at, probability, range_low, range_high, unit, action, story_id, status, outcome, resolved_at, resolution_source, supersedes_id, created_at), `forecast_sources` (forecast_id, article_id), `ledger_days` (day, row_count, sha256).
-- Generation: an artisan command `novum:forecast` picks the top stories of the day and asks a new Worker route `/forecast` for 0–2 checkable forecasts per story, in a strict JSON schema. The server validates: deadline 1–30 days ahead, probability 0.05–0.95, every cite in the story's article ids, rule present. Invalid forecasts are dropped.
-- Resolution: `novum:resolve` asks the Worker to judge open forecasts past their deadline against newer articles; a judged outcome needs a citation, otherwise status = could not resolve.
+- Generation: an artisan command `evenfact:forecast` picks the top stories of the day and asks a new Worker route `/forecast` for 0–2 checkable forecasts per story, in a strict JSON schema. The server validates: deadline 1–30 days ahead, probability 0.05–0.95, every cite in the story's article ids, rule present. Invalid forecasts are dropped.
+- Resolution: `evenfact:resolve` asks the Worker to judge open forecasts past their deadline against newer articles; a judged outcome needs a citation, otherwise status = could not resolve.
 - API: GET /api/forecasts?area=&status=, GET /api/forecasts/{id}, GET /api/forecasts/record.
 - Client: Home gets a "What's coming" strip above the feed; /forecast/:id; /record.
 

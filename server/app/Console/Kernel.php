@@ -12,15 +12,15 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        $schedule->command('novum:demo-reset --window')->dailyAt('00:00')->timezone('Asia/Manila');
-        $schedule->command('novum:ingest')
+        $schedule->command('evenfact:demo-reset --window')->dailyAt('00:00')->timezone('Asia/Manila');
+        $schedule->command('evenfact:ingest')
             ->everyFifteenMinutes()
             ->withoutOverlapping(30)
             ->runInBackground();
-        $schedule->command('novum:forecast')->dailyAt('23:00')->withoutOverlapping();
-        $schedule->command('novum:resolve')->dailyAt('22:30')->withoutOverlapping();
-        $schedule->command('novum:ledger')->dailyAt('00:05');
-        $schedule->command('novum:series')->dailyAt('16:30')->withoutOverlapping();
+        $schedule->command('evenfact:forecast')->dailyAt('23:00')->withoutOverlapping();
+        $schedule->command('evenfact:resolve')->dailyAt('22:30')->withoutOverlapping();
+        $schedule->command('evenfact:ledger')->dailyAt('00:05');
+        $schedule->command('evenfact:series')->dailyAt('16:30')->withoutOverlapping();
     }
 
     /**

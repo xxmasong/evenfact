@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\News;
 
-use App\Console\Commands\NovumIngest;
+use App\Console\Commands\EvenfactIngest;
 use App\Http\Controllers\Controller;
 use App\Models\NewsArticle;
 use App\Models\NewsFeedStatus;
@@ -27,10 +27,10 @@ class StatusController extends Controller
     {
         $now = now()->utc();
         $since = $now->copy()->subDay();
-        $staleAfter = max(1, (int) config('novum.status_stale_minutes', 120));
+        $staleAfter = max(1, (int) config('evenfact.status_stale_minutes', 120));
 
         $rows = NewsFeedStatus::all()->keyBy('url');
-        $feeds = collect(config('novum.feeds', []))->map(function ($feed) use ($rows) {
+        $feeds = collect(config('evenfact.feeds', []))->map(function ($feed) use ($rows) {
             $row = $rows->get($feed['url']);
             $state = $row === null ? 'unchecked' : ($row->isOk() ? 'ok' : 'failing');
 
@@ -45,7 +45,7 @@ class StatusController extends Controller
             ];
         })->values();
 
-        $lastRun = Cache::get(NovumIngest::LAST_RUN);
+        $lastRun = Cache::get(EvenfactIngest::LAST_RUN);
         $lastIngestAt = $lastRun ?: $this->iso($rows->max('last_checked_at'));
         $stale = $lastIngestAt === null || Carbon::parse($lastIngestAt)->lessThan($now->copy()->subMinutes($staleAfter));
         $failing = $feeds->where('state', 'failing')->count();

@@ -1,5 +1,5 @@
 (function () {
-  var host = document.querySelector('.novum-maintenance-host');
+  var host = document.querySelector('.evenfact-maintenance-host');
   if (!host) return;
 
   var selector = 'button,input[type="button"],input[type="submit"],a,[role="button"],[role="menuitem"],[role="tab"]';
@@ -100,11 +100,11 @@
 
   var createToast = function () {
     var toast = document.createElement('div');
-    toast.className = 'novum-maintenance-toast';
+    toast.className = 'evenfact-maintenance-toast';
     toast.innerHTML =
-      '<svg class="novum-maintenance-spinner" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
-      '<div class="novum-maintenance-copy"><strong>Maintenance in progress</strong><span>Demo data is being reset. Back in about 5 minutes.</span>' +
-      '<div class="novum-maintenance-progress" aria-hidden="true"><i></i></div>' +
+      '<svg class="evenfact-maintenance-spinner" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
+      '<div class="evenfact-maintenance-copy"><strong>Maintenance in progress</strong><span>Demo data is being reset. Back in about 5 minutes.</span>' +
+      '<div class="evenfact-maintenance-progress" aria-hidden="true"><i></i></div>' +
       '<small aria-hidden="true"></small></div>';
     host.replaceChildren(toast);
     host.hidden = false;
@@ -122,8 +122,8 @@
     var time = new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit', hour12: true
     }).format(started);
-    var fill = host.querySelector('.novum-maintenance-progress i');
-    var detail = host.querySelector('.novum-maintenance-copy small');
+    var fill = host.querySelector('.evenfact-maintenance-progress i');
+    var detail = host.querySelector('.evenfact-maintenance-copy small');
     if (fill) fill.style.width = Math.min(100, elapsed / duration * 100) + '%';
     if (detail) detail.textContent = 'Started ' + time + ' · about ' + minutes + ' min left';
   };

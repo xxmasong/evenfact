@@ -46,7 +46,7 @@ p { margin: 0; text-wrap: pretty; }
 .header-row { display: flex; align-items: center; gap: 6px; min-height: 68px; }
 .logo { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: 16px; font: 700 30px/1 var(--serif); letter-spacing: -.03em; color: var(--ink); }
 .logo svg { flex: none; }
-.logo-n { stroke: var(--paper); }
+.logo-mark { stroke: var(--paper); }
 .header-nav { display: flex; gap: 2px; flex: 1; }
 .header-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--ink2); }
 .header-nav a:hover { background: var(--soft); color: var(--ink); }

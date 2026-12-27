@@ -59,7 +59,7 @@ class SeriesUpdater
                 }
             } catch (Throwable $e) {
                 $error = mb_substr($e->getMessage(), 0, 500);
-                Log::warning('novum:series fetch failed', ['series' => $keys, 'error' => $error]);
+                Log::warning('evenfact:series fetch failed', ['series' => $keys, 'error' => $error]);
                 foreach ($keys as $key) {
                     $series[$key]->forceFill(['last_error' => $error])->save();
                     $summary['failed']++;

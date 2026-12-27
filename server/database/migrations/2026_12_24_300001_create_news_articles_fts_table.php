@@ -22,7 +22,7 @@ return new class extends Migration
         try {
             DB::statement("CREATE VIRTUAL TABLE IF NOT EXISTS news_articles_fts USING fts5(title, description, content='news_articles', content_rowid='id', tokenize='porter unicode61')");
         } catch (\Throwable $e) {
-            Log::info('novum:ask FTS5 is not available, using TF-IDF', ['error' => $e->getMessage()]);
+            Log::info('evenfact:ask FTS5 is not available, using TF-IDF', ['error' => $e->getMessage()]);
             return;
         }
 
